@@ -7,7 +7,7 @@ import {
 import { getMetric } from "@/content/metrics";
 import { SectionRail } from "@/components/sections/SectionRail";
 import { AgentGraph } from "@/components/AgentGraph";
-import { MetricBadge } from "@/components/MetricBadge";
+import { StatCell } from "@/components/StatCell";
 
 // Experience section: AutoPulse full-width block + Prospex and WhatsApp Bot cards.
 export function ExperienceSection() {
@@ -38,25 +38,10 @@ export function ExperienceSection() {
           <AgentGraph title={autoPulseExperience.name} graph={autoPulseExperience.graph} />
         </div>
 
-        {/* 3-cell stat row separated by 1px vertical rings */}
-        <div className="grid grid-cols-1 border-y border-[var(--ring)] min-[901px]:grid-cols-3">
-          {autoPulseMetrics.map((metric, idx) => (
-            <div
-              key={metric.id}
-              className={`py-5 ${
-                idx > 0
-                  ? "border-t border-[var(--ring)] min-[901px]:border-l min-[901px]:border-t-0 min-[901px]:pl-6"
-                  : ""
-              } ${idx < autoPulseMetrics.length - 1 ? "min-[901px]:pr-6" : ""}`}
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="type-stat text-[var(--text)]">{metric.value}</span>
-                <MetricBadge metric={metric} />
-              </div>
-              <p className="mt-2 text-[14px] leading-[1.5] text-[var(--text-2)]">
-                {metric.label}
-              </p>
-            </div>
+        {/* 3-cell stat row with auto-fit grid so numbers never wrap */}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-6 border-y border-[var(--ring)] py-6">
+          {autoPulseMetrics.map((metric) => (
+            <StatCell key={metric.id} metric={metric} />
           ))}
         </div>
 

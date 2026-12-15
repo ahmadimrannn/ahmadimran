@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { ProjectRecord } from "@/content/projects";
 import { getMetric } from "@/content/metrics";
 import { AgentGraph } from "@/components/AgentGraph";
-import { MetricBadge } from "@/components/MetricBadge";
 import { StatusTag } from "@/components/StatusTag";
+import { StatCell } from "@/components/StatCell";
 import { ButtonLink } from "@/components/ui/button";
 
 interface ProjectPageTemplateProps {
@@ -117,22 +117,9 @@ export default function ProjectPageTemplate({ project }: ProjectPageTemplateProp
 
         <section className="space-y-4">
           <h2 className="type-rail text-[var(--text)]">Numbers</h2>
-          <div className="grid grid-cols-1 border-y border-[var(--ring)] sm:grid-cols-2">
-            {projectMetrics.map((metric, idx) => (
-              <div
-                key={metric.id}
-                className={`py-5 ${
-                  idx > 0
-                    ? "border-t border-[var(--ring)] sm:border-l sm:border-t-0 sm:pl-6"
-                    : ""
-                } ${idx === 0 ? "sm:pr-6" : ""}`}
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="type-stat text-[var(--text)]">{metric.value}</span>
-                  <MetricBadge metric={metric} />
-                </div>
-                <p className="mt-2 text-[14px] text-[var(--text-2)]">{metric.label}</p>
-              </div>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-6 border-y border-[var(--ring)] py-6">
+            {projectMetrics.map((metric) => (
+              <StatCell key={metric.id} metric={metric} />
             ))}
           </div>
         </section>

@@ -25,7 +25,7 @@ export const heroData = {
   headlinePrefix: "I build AI agents that do the repetitive work, and ",
   headlineAccent: "stop to ask a person when they should.",
   subheadline:
-    "Agentic AI engineer in Gujranwala, Pakistan. I build agents that decide at runtime and hand the risky calls to a person.",
+    "Agentic AI engineer in Pakistan. I build agents that decide at runtime and hand the risky calls to a person.",
   primaryCtaLabel: "Read the failure log",
   primaryCtaHref: "#failure-log",
   secondaryCtaLabel: "See projects",

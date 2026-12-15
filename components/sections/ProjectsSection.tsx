@@ -3,8 +3,8 @@ import { earlierBuilds, projects, projectsRail } from "@/content/projects";
 import { getMetric } from "@/content/metrics";
 import { SectionRail } from "@/components/sections/SectionRail";
 import { AgentGraph } from "@/components/AgentGraph";
-import { MetricBadge } from "@/components/MetricBadge";
 import { StatusTag } from "@/components/StatusTag";
+import { StatCell } from "@/components/StatCell";
 
 // Projects section: four equal stacked rows (SentryLoop, Triax, CogniLead, Lumen)
 // with an AgentGraph on the right (above on mobile) and earlier builds below.
@@ -34,23 +34,10 @@ export function ProjectsSection() {
                   {project.sentence}
                 </p>
 
-                <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
-                  {project.metrics.map((metricId) => {
-                    const metric = getMetric(metricId);
-                    return (
-                      <div key={metric.id} className="space-y-1">
-                        <div className="flex items-baseline gap-2">
-                          <span className="type-stat text-[24px] text-[var(--text)]">
-                            {metric.value}
-                          </span>
-                          <MetricBadge metric={metric} />
-                        </div>
-                        <p className="text-[13px] leading-[1.45] text-[var(--text-2)]">
-                          {metric.label}
-                        </p>
-                      </div>
-                    );
-                  })}
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-5 pt-2">
+                  {project.metrics.map((metricId) => (
+                    <StatCell key={metricId} metric={getMetric(metricId)} />
+                  ))}
                 </div>
 
                 <p className="type-mono-label text-[var(--text-3)]">{project.stack}</p>

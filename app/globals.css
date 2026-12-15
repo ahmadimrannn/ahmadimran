@@ -213,11 +213,33 @@ summary:focus-visible,
 }
 
 .type-stat {
-  font-size: 32px;
-  line-height: 1.15;
+  font-size: clamp(30px, 3.2vw, 40px);
+  line-height: 1.05;
   font-weight: 400;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stat-value {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .stat-measured .stat-value {
+    background-image: linear-gradient(180deg, #ffffff 20%, var(--green) 130%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .stat-estimated .stat-value {
+    background-image: linear-gradient(180deg, #ffffff 20%, var(--blue) 130%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
 }
 
 .type-code {
