@@ -18,7 +18,7 @@ export const navData = {
   resumeLabel: "Resume",
   resumeHref: "/Ahmad_Imran_Resume.pdf",
   ctaLabel: "Book a call",
-  email: "ahmadimran67208@gmail.com",
+  callLink: "https://cal.com/ahmad-imran/ai-automation-call",
 };
 
 export const heroData = {
