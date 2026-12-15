@@ -49,8 +49,8 @@ export const projects: ProjectRecord[] = [
     githubUrl: "https://github.com/ahmadimrannn",
     graph: {
       nodes: [
-        { id: "sev", label: "classify_severity", x: 0, y: 0 },
-        { id: "mem", label: "retrieve_memory", x: 1, y: 0 },
+        { id: "sev", label: "severity", fullLabel: "classify_severity", x: 0, y: 0 },
+        { id: "mem", label: "memory", fullLabel: "retrieve_memory", x: 1, y: 0 },
         { id: "dec", label: "decide", x: 2, y: 0 },
         { id: "exe", label: "execute", x: 2, y: 1 },
         { id: "sum", label: "summarize", x: 1, y: 1 },
@@ -110,7 +110,7 @@ export const projects: ProjectRecord[] = [
         { id: "tri", label: "triage", x: 0, y: 0 },
         { id: "ret", label: "retrieval", x: 1, y: 0 },
         { id: "dra", label: "draft", x: 2, y: 0 },
-        { id: "gate", label: "confidence_gate", x: 2, y: 1, gate: "rule", gateNote: "hard rules, not LLM self-rating" },
+        { id: "gate", label: "gate", fullLabel: "confidence_gate", x: 2, y: 1, gate: "rule", gateNote: "hard rules" },
         { id: "send", label: "auto_send", x: 1, y: 1 },
         { id: "rev", label: "human_review", x: 0, y: 1, gate: "human", gateNote: "a person decides" },
       ],
@@ -164,10 +164,10 @@ export const projects: ProjectRecord[] = [
       nodes: [
         { id: "ext", label: "extract", x: 0, y: 0 },
         { id: "sco", label: "score", x: 1, y: 0 },
-        { id: "enr", label: "enrich_company", x: 2, y: 0 },
-        { id: "rev", label: "review_gate", x: 2, y: 1, gate: "human", gateNote: "ambiguous leads wait for a person" },
+        { id: "enr", label: "enrich", fullLabel: "enrich_company", x: 2, y: 0 },
+        { id: "rev", label: "review_gate", x: 2, y: 1, gate: "human", gateNote: "person reviews" },
         { id: "crm", label: "crm_write", x: 1, y: 1 },
-        { id: "ret", label: "crm_retrier", x: 0, y: 1 },
+        { id: "ret", label: "retrier", fullLabel: "crm_retrier", x: 0, y: 1 },
       ],
       edges: [
         { from: "ext", to: "sco" },
@@ -206,12 +206,12 @@ export const projects: ProjectRecord[] = [
     githubUrl: "https://github.com/ahmadimrannn",
     graph: {
       nodes: [
-        { id: "cls", label: "query_classifier", x: 0, y: 0, gate: "human", gateNote: "confirm which node pauses" },
+        { id: "cls", label: "classifier", fullLabel: "query_classifier", x: 0, y: 0, gate: "human", gateNote: "confirm pause node" },
         { id: "res", label: "researcher", x: 1, y: 0 },
-        { id: "crit", label: "source_critic", x: 2, y: 0 },
-        { id: "evi", label: "evidence_extractor", x: 2, y: 1 },
-        { id: "con", label: "conflict_detector", x: 1, y: 1 },
-        { id: "rep", label: "report_writer", x: 0, y: 1 },
+        { id: "crit", label: "critic", fullLabel: "source_critic", x: 2, y: 0 },
+        { id: "evi", label: "extractor", fullLabel: "evidence_extractor", x: 2, y: 1 },
+        { id: "con", label: "conflicts", fullLabel: "conflict_detector", x: 1, y: 1 },
+        { id: "rep", label: "report", fullLabel: "report_writer", x: 0, y: 1 },
       ],
       edges: [
         { from: "cls", to: "res" },
@@ -257,12 +257,12 @@ export const autoPulseProject: ProjectRecord = {
   githubUrl: null,
   graph: {
     nodes: [
-      { id: "top", label: "topic_finder", x: 0, y: 0 },
-      { id: "gtm", label: "gtm_agent", x: 1, y: 0 },
+      { id: "top", label: "topic", fullLabel: "topic_finder", x: 0, y: 0 },
+      { id: "gtm", label: "gtm", fullLabel: "gtm_agent", x: 1, y: 0 },
       { id: "dra", label: "drafter", x: 2, y: 0 },
-      { id: "slop", label: "slop_detector", x: 2, y: 1 },
+      { id: "slop", label: "slop_check", fullLabel: "slop_detector", x: 2, y: 1 },
       { id: "app", label: "approval", x: 1, y: 1, gate: "human", gateNote: "a person approves" },
-      { id: "pub", label: "linkedin_publish", x: 0, y: 1 },
+      { id: "pub", label: "publish", fullLabel: "linkedin_publish", x: 0, y: 1 },
     ],
     edges: [
       { from: "top", to: "gtm" },

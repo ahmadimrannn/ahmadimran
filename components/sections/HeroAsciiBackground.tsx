@@ -66,15 +66,23 @@ export function HeroAsciiBackground() {
       className="pointer-events-none absolute inset-0"
       style={maskStyle}
     >
-      <div className="absolute inset-0 opacity-75">
+      <div
+        className="absolute inset-0 opacity-80"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 75% 80% at 76% 42%, black 35%, rgba(0,0,0,0.25) 75%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 75% 80% at 76% 42%, black 35%, rgba(0,0,0,0.25) 75%, transparent 100%)",
+        }}
+      >
         <GradientASCII
-          colors={["#08090A", "#3B260A", "#F5A524", "#1A140B"]}
-          shape="rise"
+          colors={["#08090A", "#4A2E0A", "#F5A524", "#24190B"]}
+          shape="eclipse"
           cellSize={14}
-          density={0.9}
-          glyphOpacity={0.75}
-          gradientOpacity={0.62}
-          glow={0.5}
+          density={0.92}
+          glyphOpacity={0.8}
+          gradientOpacity={0.68}
+          glow={0.55}
           speed={0.75}
           mouseInteraction={true}
           clickEffect="none"
@@ -83,12 +91,12 @@ export function HeroAsciiBackground() {
           className="h-full w-full"
         />
       </div>
-      {/* Subtle left-side scrim so the left edge of the headline stays crisp at any cursor position */}
+      {/* Left-side scrim keeps the headline readable while letting the right-half glow shine */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(8, 9, 10, 0.72) 0%, rgba(8, 9, 10, 0.35) 55%, rgba(8, 9, 10, 0.1) 100%)",
+            "linear-gradient(90deg, rgba(8, 9, 10, 0.78) 0%, rgba(8, 9, 10, 0.38) 52%, rgba(8, 9, 10, 0.05) 100%)",
         }}
       />
     </div>

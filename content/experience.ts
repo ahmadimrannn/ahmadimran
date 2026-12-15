@@ -15,12 +15,12 @@ export const autoPulseExperience = {
     "Rebuilt from a handover document with no access to the old codebase. I built version 1 end to end, from a blank repository.",
   graph: {
     nodes: [
-      { id: "top", label: "topic_finder", x: 0, y: 0 },
-      { id: "gtm", label: "gtm_agent", x: 1, y: 0 },
+      { id: "top", label: "topic", fullLabel: "topic_finder", x: 0, y: 0 },
+      { id: "gtm", label: "gtm", fullLabel: "gtm_agent", x: 1, y: 0 },
       { id: "dra", label: "drafter", x: 2, y: 0 },
-      { id: "slop", label: "slop_detector", x: 2, y: 1 },
+      { id: "slop", label: "slop_check", fullLabel: "slop_detector", x: 2, y: 1 },
       { id: "app", label: "approval", x: 1, y: 1, gate: "human" as const, gateNote: "a person approves" },
-      { id: "pub", label: "linkedin_publish", x: 0, y: 1 },
+      { id: "pub", label: "publish", fullLabel: "linkedin_publish", x: 0, y: 1 },
     ],
     edges: [
       { from: "top", to: "gtm" },
@@ -95,7 +95,7 @@ export const secondaryBuilds: SecondaryBuild[] = [
       nodes: [
         { id: "find", label: "find (Exa)", x: 0, y: 0 },
         { id: "verify", label: "verify", x: 1, y: 0, gate: "rule", gateNote: "needs a source" },
-        { id: "write", label: "write (HubSpot)", x: 2, y: 0 },
+        { id: "write", label: "write", fullLabel: "write (HubSpot)", x: 2, y: 0 },
       ],
       edges: [
         { from: "find", to: "verify" },
@@ -120,8 +120,8 @@ export const secondaryBuilds: SecondaryBuild[] = [
     graph: {
       nodes: [
         { id: "und", label: "understand", x: 0, y: 0 },
-        { id: "step", label: "step_flow (8)", x: 1, y: 0 },
-        { id: "slot", label: "claim_slot", x: 1, y: 1, gate: "rule", gateNote: "atomic, no double booking" },
+        { id: "step", label: "step_flow", fullLabel: "step_flow (8)", x: 1, y: 0 },
+        { id: "slot", label: "claim_slot", x: 1, y: 1, gate: "rule", gateNote: "no double booking" },
         { id: "conf", label: "confirm", x: 0, y: 1 },
       ],
       edges: [

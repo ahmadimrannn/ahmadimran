@@ -3,6 +3,7 @@ import { useId } from "react";
 export type GraphNode = {
   id: string;
   label: string;
+  fullLabel?: string;
   x: number;
   y: number;
   gate?: "human" | "rule";
@@ -27,7 +28,7 @@ interface AgentGraphProps {
 }
 
 // Reusable plain-SVG agent architecture graph.
-// Amber marks gate nodes where the system stops for human approval or a hard rule.
+// Sized so short labels render at >= 11px even on 375px mobile screens.
 export function AgentGraph({ title, graph, className = "" }: AgentGraphProps) {
   const uid = useId().replace(/:/g, "");
   const markerId = `arrow-${uid}`;
@@ -38,12 +39,12 @@ export function AgentGraph({ title, graph, className = "" }: AgentGraphProps) {
   const cols = maxX + 1;
   const rows = maxY + 1;
 
-  const nodeW = 148;
-  const nodeH = 40;
-  const gapX = 36;
-  const gapY = 48;
-  const padX = 16;
-  const padY = 20;
+  const nodeW = 104;
+  const nodeH = 38;
+  const gapX = 16;
+  const gapY = 46;
+  const padX = 10;
+  const padY = 16;
   const notePadBottom = 22;
 
   const svgWidth = padX * 2 + cols * nodeW + Math.max(0, cols - 1) * gapX;
@@ -58,9 +59,10 @@ export function AgentGraph({ title, graph, className = "" }: AgentGraphProps) {
   });
 
   const screenReaderSummary = graph.nodes
-    .map((n) =>
-      n.gate ? `${n.label} (${n.gate} gate: ${n.gateNote ?? "stops here"})` : n.label
-    )
+    .map((n) => {
+      const name = n.fullLabel ?? n.label;
+      return n.gate ? `${name} (${n.gate} gate: ${n.gateNote ?? "stops here"})` : name;
+    })
     .join(", ");
 
   return (
@@ -128,12 +130,11 @@ export function AgentGraph({ title, graph, className = "" }: AgentGraphProps) {
           y2 = b.y + nodeH + 2;
         }
 
-        // Curved path for loop edges so they do not overlap straight edges
         if (edge.loop) {
           const midX = (x1 + x2) / 2;
           const midY = (y1 + y2) / 2;
-          const ctrlX = fromNode.y === toNode.y ? midX : midX + 26;
-          const ctrlY = fromNode.y === toNode.y ? midY - 24 : midY;
+          const ctrlX = fromNode.y === toNode.y ? midX : midX + 20;
+          const ctrlY = fromNode.y === toNode.y ? midY - 22 : midY;
 
           return (
             <path
@@ -169,6 +170,7 @@ export function AgentGraph({ title, graph, className = "" }: AgentGraphProps) {
 
         return (
           <g key={node.id}>
+            {node.fullLabel && <title>{node.fullLabel}</title>}
             <rect
               x={pos.x}
               y={pos.y}
@@ -181,12 +183,12 @@ export function AgentGraph({ title, graph, className = "" }: AgentGraphProps) {
             />
             <text
               x={pos.x + nodeW / 2}
-              y={pos.y + nodeH / 2 + 4}
+              y={pos.y + nodeH / 2 + 4.5}
               textAnchor="middle"
-              fill={isGate ? "#F5A524" : "rgba(255, 255, 255, 0.78)"}
+              fill={isGate ? "#F5A524" : "rgba(255, 255, 255, 0.82)"}
               style={{
                 fontFamily: "var(--font-mono)",
-                fontSize: "11.5px",
+                fontSize: "13.5px",
               }}
             >
               {node.label}
@@ -194,12 +196,12 @@ export function AgentGraph({ title, graph, className = "" }: AgentGraphProps) {
             {isGate && node.gateNote && (
               <text
                 x={pos.x + nodeW / 2}
-                y={pos.y + nodeH + 14}
+                y={pos.y + nodeH + 15}
                 textAnchor="middle"
-                fill="rgba(245, 165, 36, 0.85)"
+                fill="rgba(245, 165, 36, 0.88)"
                 style={{
                   fontFamily: "var(--font-mono)",
-                  fontSize: "10px",
+                  fontSize: "11px",
                 }}
               >
                 {node.gateNote}
