@@ -1,64 +1,132 @@
-// Experience data for MB Stack and other builds.
-// All copy and bullets live here rather than inside components.
+import type { AgentGraphData } from "@/components/AgentGraph";
 
-export type OtherBuild = {
-  id: string;
-  name: string;
-  description: string;
-  clearedToShow: string;
-  stack: string;
-  jarvisRelation: string;
-  failureAndFix: string;
-  metricIds: string[];
-  status: string;
+// Experience data for MB Stack (AutoPulse, Prospex, WhatsApp Bot).
+
+export const experienceRail = {
+  heading: "Experience.",
+  description: "AI Engineer Intern at MB Stack, Gujranwala. October 2026 to January 2027.",
 };
 
-export const experienceHeading = "Experience";
-
-export const mbStackExperience = {
-  role: "AI Engineer Intern, MB Stack",
-  locationAndDates: "Gujranwala, Pakistan. October 2026 to January 2027.",
+export const autoPulseExperience = {
+  slug: "autopulse",
+  name: "AutoPulse",
+  tag: "MULTI-USER LINKEDIN PUBLISHING",
   summary:
-    "Built AutoPulse, an AI tool that writes LinkedIn posts for a user and publishes them after the user approves, from a blank repository and a handover document. Shipped version 1 end to end.",
-  bullets: [
-    "Built version 1 end to end: sign-in, onboarding, LinkedIn connect, a daily content loop, approval by email and Slack, LinkedIn publishing, plan quotas and billing, and an admin panel.",
-    "Built the post-writing agents: a topic finder, a hook strategist, a drafter, and an AI-slop detector that makes the pipeline loop until a post scores under 15 out of 100.",
-    "Built image generation on a very low budget and still met management's expectations. Every image's cost is logged, the system falls back to a branded card when generation fails, and images follow a brand template using the user's colors, logo and website.",
-    "Measured the result of images and acted on it. Posts with auto-generated images got almost no impressions while the same text without them did well, so I removed them from the pipeline, then rebuilt images as branded templates.",
-    "Worked in a team repository with branches, carefully written commits, version tags, pull requests, code review and merges.",
-    "Version 2 (due 23 December): image quality, an image-taste learner, and per-day post templates.",
+    "Rebuilt from a handover document with no access to the old codebase. I built version 1 end to end, from a blank repository.",
+  graph: {
+    nodes: [
+      { id: "top", label: "topic_finder", x: 0, y: 0 },
+      { id: "gtm", label: "gtm_agent", x: 1, y: 0 },
+      { id: "dra", label: "drafter", x: 2, y: 0 },
+      { id: "slop", label: "slop_detector", x: 2, y: 1 },
+      { id: "app", label: "approval", x: 1, y: 1, gate: "human" as const, gateNote: "a person approves" },
+      { id: "pub", label: "linkedin_publish", x: 0, y: 1 },
+    ],
+    edges: [
+      { from: "top", to: "gtm" },
+      { from: "gtm", to: "dra" },
+      { from: "dra", to: "slop" },
+      { from: "slop", to: "dra", loop: true },
+      { from: "slop", to: "app" },
+      { from: "app", to: "pub" },
+    ],
+  } satisfies AgentGraphData,
+  metricIds: ["autopulse-agents", "autopulse-slop", "autopulse-hours"],
+  rows: [
+    {
+      label: "SHIPPED",
+      text: "Authentication (Neon Auth), onboarding, LinkedIn connect, a daily content loop, and email and Slack approval before anything is published.",
+    },
+    {
+      label: "AGENTS",
+      text: "A topic finder, a GTM agent, a drafter and an AI-slop detector that loop until the score falls below 15 out of 100, using each user's uploaded playbooks, business details and custom instructions.",
+    },
+    {
+      label: "SAFEGUARDS",
+      text: "Atomic database claims so two workers never process the same post. No automatic retry when a LinkedIn publish outcome is unknown. Approval links that open a page, so email scanners cannot approve a post.",
+    },
+    {
+      label: "IMAGES",
+      text: "OpenAI image generation stored in Cloudflare R2, with per-image cost logging, the user's brand colors, logo and website in each image, and a fallback card when generation fails. The budget was very low and I still met management's expectations.",
+    },
+    {
+      label: "PLATFORM",
+      text: "Redis caching, plan-based quotas and rate limits, token and cost logging, pricing, checkout (Easypaisa and JazzCash QR payments approved by an admin), and an admin panel with a plan editor, support tickets, payment void and CSV export.",
+    },
   ],
-  // Show at most two metrics here.
-  metricIds: ["autopulse-agent-count", "autopulse-slop-threshold"],
-  stack: "Next.js, FastAPI, Neon Postgres, Railway, Vercel, Cloudflare R2",
-  failureLinkText: "Two failure log entries come from this work.",
-  projectLinkText: "Read the AutoPulse case study",
-  projectSlug: "autopulse",
+  teamLine:
+    "Worked in a team repository with branches, carefully written commits, version tags, pull requests, code review and merges.",
+  stack: "Next.js, FastAPI, Neon Postgres, Redis, Railway, Vercel",
+  confirmed: false,
 };
 
-export const otherBuildsHeading = "Other builds at MB Stack";
+export type SecondaryBuild = {
+  slug: string;
+  name: string;
+  tag: string;
+  summary: string;
+  graph: AgentGraphData;
+  rule: string;
+  also: string;
+  stack: string;
+  liveUrl: string | null;
+  githubUrl: string | null;
+  confirmed: boolean;
+};
 
-export const otherBuilds: OtherBuild[] = [
+export const secondaryBuilds: SecondaryBuild[] = [
   {
-    id: "lead-generation-agent",
-    name: "Lead generation agent",
-    description: "TODO_AHMAD: one-sentence description of what it does and for whom.",
-    clearedToShow: "TODO_AHMAD: confirm MB Stack permission to show publicly.",
-    stack: "TODO_AHMAD: list only tools actually used.",
-    jarvisRelation: "Separate project from CogniLead.",
-    failureAndFix: "TODO_AHMAD: one thing that broke and how it was fixed.",
-    metricIds: ["leadgen-time-saved"],
-    status: "TODO_AHMAD: in use, in test, or handed over.",
+    slug: "prospex",
+    name: "Prospex",
+    tag: "LEAD GENERATION",
+    summary:
+      "Give it an industry and a city. A 5-node LangGraph agent finds businesses with Exa, checks each one against evidence with Gemini, and writes verified leads into HubSpot.",
+    graph: {
+      nodes: [
+        { id: "find", label: "find (Exa)", x: 0, y: 0 },
+        { id: "verify", label: "verify", x: 1, y: 0, gate: "rule", gateNote: "needs a source" },
+        { id: "write", label: "write (HubSpot)", x: 2, y: 0 },
+      ],
+      edges: [
+        { from: "find", to: "verify" },
+        { from: "verify", to: "write" },
+      ],
+    },
+    rule:
+      "A search result is only a candidate. A lead is verified only when a source backs it up. Fields with no source stay empty, and WhatsApp is recorded only with public proof such as a wa.me link, never guessed from a phone number.",
+    also:
+      "Checks existing leads before every run to avoid duplicates, keeps verified leads in the database if HubSpot is down, and uses a separate thread ID per run.",
+    stack: "Python, LangGraph, FastAPI, Exa, Gemini, Neon Postgres, HubSpot",
+    liveUrl: null,
+    githubUrl: null,
+    confirmed: false,
   },
   {
-    id: "whatsapp-booking-bot",
-    name: "WhatsApp booking bot",
-    description: "TODO_AHMAD: one-sentence description of what it does and for whom.",
-    clearedToShow: "TODO_AHMAD: confirm MB Stack permission to show publicly.",
-    stack: "TODO_AHMAD: list only tools actually used.",
-    jarvisRelation: "TODO_AHMAD: confirm whether this is the same project as the n8n Jarvis bot from day 1.",
-    failureAndFix: "TODO_AHMAD: one thing that broke and how it was fixed.",
-    metricIds: ["whatsapp-response-time", "whatsapp-time-saved"],
-    status: "TODO_AHMAD: in use, in test, or handed over.",
+    slug: "whatsapp-bot",
+    name: "WhatsApp Bot",
+    tag: "APPOINTMENT BOOKING",
+    summary:
+      "Answers service questions, collects client details and books appointments on WhatsApp, 24 hours a day. Replies in English, Roman Urdu or Urdu script, matching the user.",
+    graph: {
+      nodes: [
+        { id: "und", label: "understand", x: 0, y: 0 },
+        { id: "step", label: "step_flow (8)", x: 1, y: 0 },
+        { id: "slot", label: "claim_slot", x: 1, y: 1, gate: "rule", gateNote: "atomic, no double booking" },
+        { id: "conf", label: "confirm", x: 0, y: 1 },
+      ],
+      edges: [
+        { from: "und", to: "step" },
+        { from: "step", to: "slot" },
+        { from: "slot", to: "conf" },
+      ],
+    },
+    rule:
+      "Atomic PostgreSQL transactions on 30-minute slots stop double bookings, and the bot suggests free slots when one is taken. The step flow shows progress like Step 1 of 8, and users can type start over or menu at any point.",
+    also:
+      "Emails the admin through Resend after each confirmed booking, and sends the client a WhatsApp reminder 30 minutes before the session.",
+    stack: "n8n, Gemini, PostgreSQL, Resend",
+    liveUrl: null,
+    githubUrl: null,
+    confirmed: false,
   },
 ];

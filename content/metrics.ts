@@ -5,186 +5,131 @@ export type Metric = {
   id: string;
   label: string;
   value: string;
-  scope: string;
   kind: "measured" | "estimated";
   basis: string;
-  source?: string;
+  confirmed: boolean;
 };
 
-export const metrics: Record<string, Metric> = {
-  // SentryLoop measured metrics
-  "sentryloop-eval-bugs": {
-    id: "sentryloop-eval-bugs",
-    label: "Real bugs used as eval ground truth",
-    value: "8",
-    scope: "eval set",
+export const metrics: Metric[] = [
+  // Measured (from the owner's project records and resume)
+  {
+    id: "sentryloop-eval",
+    label: "accuracy on an LLM-as-judge eval",
+    value: "87.5%",
     kind: "measured",
-    basis: "Counted from the 8 real bugs collected from Lumen and CogniLead logs for evaluation.",
-    source: "eval records",
+    basis:
+      "7 of 8 real, hand-audited Lumen and CogniLead bugs graded correct. The judge over-penalizes symptom-level fixes, which is documented.",
+    confirmed: false,
   },
-  "sentryloop-distance-gap": {
-    id: "sentryloop-distance-gap",
-    label: "Embedding distance gap",
-    value: "0.21 to 0.39 vs 0.68 to 0.82",
-    scope: "related vs unrelated incidents",
+  {
+    id: "sentryloop-bugs",
+    label: "real production bugs caught by the eval pipeline",
+    value: "3",
     kind: "measured",
-    basis: "Measured across related and unrelated incident pairs with the matching threshold set at 0.5.",
-    source: "eval records",
+    basis:
+      "Found while running the Langfuse-tracked eval: a 24-hour lookback window, a stale proposal cache, and a missing incident anchor in two prompts.",
+    confirmed: false,
   },
-
-  // Triax measured metrics
-  "triax-triage-accuracy": {
-    id: "triax-triage-accuracy",
-    label: "Test tickets triaged correctly",
+  {
+    id: "triax-triage",
+    label: "test tickets triaged correctly",
     value: "10 of 10",
-    scope: "up from 8 of 10 after prompt fix",
     kind: "measured",
-    basis: "Measured on the 10-ticket triage test set before and after updating the triage prompt.",
-    source: "eval records",
+    basis:
+      "Was 8 of 10 until a prompt fix stopped technical issues from merging into integration issues.",
+    confirmed: false,
   },
-  "triax-gate-run": {
+  {
     id: "triax-gate-run",
-    label: "End-to-end gate run",
-    value: "44 requests, 0 HTTP failures",
-    scope: "22 tickets run twice",
+    label: "requests in the end-to-end gate run, with 0 unsafe auto-sends",
+    value: "44",
     kind: "measured",
-    basis: "Measured across two full passes over 22 test tickets with zero uncovered or multi-issue tickets auto-sent.",
-    source: "gate run log",
+    basis:
+      "22 tickets run twice. No uncovered or multi-issue ticket was auto-sent and there were 0 HTTP failures.",
+    confirmed: false,
   },
-  "triax-phases-built": {
-    id: "triax-phases-built",
-    label: "Planned build phases completed",
-    value: "29",
-    scope: "pre-company test",
+  {
+    id: "cognilead-dupes",
+    label: "duplicate CRM writes under crash testing",
+    value: "0",
     kind: "measured",
-    basis: "Counted from the 29 planned build phases completed in the repository.",
-    source: "project plan",
+    basis:
+      "Crash and resume tests across the write steps; retries resume from the last completed step.",
+    confirmed: false,
   },
-
-  // CogniLead measured metrics
-  "cognilead-build-time": {
-    id: "cognilead-build-time",
-    label: "Build time and phases",
-    value: "14 days, 6 phases",
-    scope: "3 test paths passed",
+  {
+    id: "cognilead-build",
+    label: "days to build, in 6 phases",
+    value: "14",
     kind: "measured",
-    basis: "Measured from repository history and passing runs for auto-accept, duplicate-safe re-run, and reject.",
-    source: "project records",
+    basis: "Project timeline.",
+    confirmed: false,
   },
-
-  // AutoPulse measured metrics
-  "autopulse-slop-threshold": {
-    id: "autopulse-slop-threshold",
-    label: "AI-slop detector threshold",
-    value: "Under 15 of 100",
-    scope: "per generated post",
+  {
+    id: "lumen-tests",
+    label: "tests in the LLM evaluation framework, across 5 categories",
+    value: "28",
     kind: "measured",
-    basis: "Configured loop exit threshold in the post-writing pipeline before a draft can proceed.",
-    source: "pipeline config",
+    basis: "From the owner's resume.",
+    confirmed: false,
   },
-  "autopulse-agent-count": {
-    id: "autopulse-agent-count",
-    label: "Agents in post-writing loop",
+  {
+    id: "lumen-recovery",
+    label: "verified workflow recovery across restarts",
+    value: "100%",
+    kind: "measured",
+    basis: "Persistent checkpointing, tested across restarts.",
+    confirmed: false,
+  },
+  {
+    id: "autopulse-agents",
+    label: "agents in the post-writing loop",
     value: "4",
-    scope: "topic, hook, drafter, detector",
     kind: "measured",
-    basis: "Counted from the four agents in the AutoPulse post-writing loop.",
-    source: "pipeline code",
+    basis: "Topic finder, GTM agent, drafter, AI-slop detector.",
+    confirmed: true,
   },
-  "autopulse-image-cost": {
-    id: "autopulse-image-cost",
-    label: "Average cost per generated image",
-    value: "TODO_AHMAD",
-    scope: "per generated image",
+  {
+    id: "autopulse-slop",
+    label: "AI-slop score a post must reach before it moves on",
+    value: "under 15 / 100",
     kind: "measured",
-    basis: "TODO_AHMAD: pull from the per-image cost log.",
-    source: "per-image cost log",
-  },
-  "autopulse-image-impressions": {
-    id: "autopulse-image-impressions",
-    label: "Impressions with and without auto-generated image",
-    value: "TODO_AHMAD",
-    scope: "LinkedIn post comparison",
-    kind: "measured",
-    basis: "TODO_AHMAD: pull from LinkedIn analytics.",
-    source: "LinkedIn analytics",
+    basis: "Pipeline threshold.",
+    confirmed: true,
   },
 
-  // Lumen measured metrics
-  "lumen-nodes-and-limit": {
-    id: "lumen-nodes-and-limit",
-    label: "Graph nodes and output token limit",
-    value: "6 nodes, 8192 max_tokens",
-    scope: "research pipeline",
-    kind: "measured",
-    basis: "Counted from the six-node LangGraph workflow and the configured 8192 output token limit.",
-    source: "pipeline code",
-  },
-
-  // WhatsApp booking bot measured metrics
-  "whatsapp-response-time": {
-    id: "whatsapp-response-time",
-    label: "Bot response time before and after",
-    value: "TODO_AHMAD",
-    scope: "per booking inquiry",
-    kind: "measured",
-    basis: "TODO_AHMAD: pull from n8n execution logs.",
-    source: "n8n execution logs",
-  },
-
-  // Estimated time-savings metrics (inputs must be confirmed by Ahmad)
-  "autopulse-time-saved": {
-    id: "autopulse-time-saved",
-    label: "Hours saved",
-    value: "TODO_AHMAD",
-    scope: "per user per week",
+  // Estimated. Inputs must be confirmed by the owner.
+  {
+    id: "autopulse-hours",
+    label: "saved per user per week, at 5 posts a week",
+    value: "about 3 hours",
     kind: "estimated",
-    basis: "TODO_AHMAD: replace with confirmed assumption and formula volume x (manual minutes minus tool minutes) / 60.",
+    basis:
+      "Assumption: 5 posts a week, 40 minutes to research and write one by hand, 3 minutes to review one. 5 x (40 - 3) = 185 minutes.",
+    confirmed: false,
   },
-  "leadgen-time-saved": {
-    id: "leadgen-time-saved",
-    label: "Hours saved",
-    value: "TODO_AHMAD",
-    scope: "per week",
+  {
+    id: "prospex-hours",
+    label: "saved per week at 100 leads",
+    value: "about 15 hours",
     kind: "estimated",
-    basis: "TODO_AHMAD: replace with confirmed assumption and formula volume x (manual minutes minus tool minutes) / 60.",
+    basis:
+      "Assumption: 10 minutes of manual research per lead, 1 minute to review one. 100 x (10 - 1) = 900 minutes.",
+    confirmed: false,
   },
-  "whatsapp-time-saved": {
-    id: "whatsapp-time-saved",
-    label: "Hours saved",
-    value: "TODO_AHMAD",
-    scope: "per week",
+  {
+    id: "bot-hours",
+    label: "saved per week at 40 bookings",
+    value: "about 2 hours",
     kind: "estimated",
-    basis: "TODO_AHMAD: replace with confirmed assumption and formula volume x (manual minutes minus tool minutes) / 60.",
+    basis:
+      "Assumption: 4 minutes to read, check availability and confirm a booking by hand, 0.5 minutes with the bot. 40 x 3.5 = 140 minutes.",
+    confirmed: false,
   },
-  "triax-time-saved": {
-    id: "triax-time-saved",
-    label: "Hours saved",
-    value: "TODO_AHMAD",
-    scope: "per 100 tickets",
-    kind: "estimated",
-    basis: "TODO_AHMAD: replace with confirmed assumption and formula volume x (manual minutes minus tool minutes) / 60.",
-  },
-  "cognilead-time-saved": {
-    id: "cognilead-time-saved",
-    label: "Hours saved",
-    value: "TODO_AHMAD",
-    scope: "per 100 leads",
-    kind: "estimated",
-    basis: "TODO_AHMAD: replace with confirmed assumption and formula volume x (manual minutes minus tool minutes) / 60.",
-  },
-  "sentryloop-time-saved": {
-    id: "sentryloop-time-saved",
-    label: "Time saved",
-    value: "TODO_AHMAD",
-    scope: "per incident",
-    kind: "estimated",
-    basis: "TODO_AHMAD: replace with confirmed assumption and formula volume x (manual minutes minus tool minutes) / 60.",
-  },
-};
+];
 
 export function getMetric(id: string): Metric {
-  const metric = metrics[id];
+  const metric = metrics.find((item) => item.id === id);
   if (!metric) {
     throw new Error(`Unknown metric id: ${id}`);
   }
