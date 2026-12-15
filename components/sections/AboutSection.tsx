@@ -1,17 +1,17 @@
 import { aboutData } from "@/content/site";
+import { SectionRail } from "@/components/sections/SectionRail";
 
-// About section rendering the three plain paragraphs in the 720px reading column.
+// About section in the 12-column rail layout with a 640px max reading width.
 export function AboutSection() {
   return (
-    <section id="about" className="section-space">
-      <div className="reading-col space-y-5">
-        <h2 className="type-h2 text-[var(--text)]">{aboutData.heading}</h2>
+    <SectionRail id="about" heading={aboutData.heading}>
+      <div className="max-w-[640px] space-y-5">
         {aboutData.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="text-[var(--muted)]">
+          <p key={paragraph} className="text-[var(--text-2)]">
             {paragraph}
           </p>
         ))}
       </div>
-    </section>
+    </SectionRail>
   );
 }

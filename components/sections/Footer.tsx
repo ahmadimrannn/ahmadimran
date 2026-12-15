@@ -1,10 +1,10 @@
 import { footerData } from "@/content/site";
 
-// Single-line footer with name, year, location, and plain text links.
+// Single-line footer aligned to the 1120px container.
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--border)] py-8">
-      <div className="grid-col type-small flex flex-wrap items-center justify-between gap-4 text-[var(--muted)]">
+    <footer className="border-t border-[var(--ring)] py-8">
+      <div className="site-container flex flex-wrap items-center justify-between gap-4 text-[14px] text-[var(--text-2)]">
         <span>
           {footerData.name}, {footerData.year}, {footerData.location}.
         </span>
@@ -13,7 +13,7 @@ export function Footer() {
             href={footerData.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="accent-link"
+            className="text-link"
           >
             {footerData.githubLabel}
           </a>
@@ -21,9 +21,17 @@ export function Footer() {
             href={footerData.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="accent-link"
+            className="text-link"
           >
             {footerData.linkedinLabel}
+          </a>
+          <a
+            href={footerData.resumeHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            {footerData.resumeLabel}
           </a>
         </div>
       </div>
