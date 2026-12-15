@@ -242,24 +242,104 @@ summary:focus-visible,
   background-color: var(--surface-2);
 }
 
-.btn-accent {
+/* Shared button base, sizes, and variants */
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--accent);
-  color: #08090a;
-  font-size: 15px;
+  gap: 8px;
   font-weight: 400;
-  padding: 11px 20px;
-  border-radius: 8px;
-  text-decoration: none;
-  border: none;
+  letter-spacing: -0.005em;
+  border-radius: 10px;
   cursor: pointer;
-  transition: opacity 150ms cubic-bezier(0.2, 0, 0, 1);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1),
+    background 150ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.btn-accent:hover {
-  opacity: 0.9;
+.btn-sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.btn-md {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.btn-primary {
+  color: #1a1204;
+  background: linear-gradient(180deg, #ffbe4a 0%, #f5a524 100%);
+  border: 1px solid rgba(255, 255, 255, 0);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(160, 95, 0, 0.55),
+    0 8px 24px -8px rgba(245, 165, 36, 0.55);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #ffcb68 0%, #fab033 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(160, 95, 0, 0.55),
+    0 12px 32px -8px rgba(245, 165, 36, 0.7);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(160, 95, 0, 0.55);
+}
+
+.btn-secondary {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
 }
 
 .text-link {

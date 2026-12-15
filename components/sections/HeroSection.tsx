@@ -1,5 +1,6 @@
 import { heroData } from "@/content/site";
 import { HeroAsciiBackground } from "@/components/sections/HeroAsciiBackground";
+import { ButtonLink } from "@/components/ui/button";
 
 // Full-viewport hero bottom-aligned with the 3-column facts row so there is no dead space.
 export function HeroSection() {
@@ -29,13 +30,13 @@ export function HeroSection() {
               {heroData.subheadline}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <a href={heroData.primaryCtaHref} className="btn-accent">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <ButtonLink variant="primary" size="md" href={heroData.primaryCtaHref}>
                 {heroData.primaryCtaLabel}
-              </a>
-              <a href={heroData.secondaryCtaHref} className="text-link text-[15px]">
+              </ButtonLink>
+              <ButtonLink variant="secondary" size="md" href={heroData.secondaryCtaHref}>
                 {heroData.secondaryCtaLabel}
-              </a>
+              </ButtonLink>
             </div>
           </div>
         </div>

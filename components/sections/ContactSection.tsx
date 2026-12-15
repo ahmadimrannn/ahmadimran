@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { contactData } from "@/content/site";
 import { SectionRail } from "@/components/sections/SectionRail";
+import { Button } from "@/components/ui/button";
 
 // Contact section with 28px email + copy button and a 3-field form with honeypot.
 export function ContactSection() {
@@ -79,14 +80,10 @@ export function ContactSection() {
           >
             {contactData.email}
           </a>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--surface)] px-3 text-[13px] text-[var(--text-2)] ring-1 ring-[var(--ring)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
-          >
+          <Button type="button" variant="secondary" size="sm" onClick={handleCopy}>
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <Check className="h-3.5 w-3.5 text-[var(--green)]" />
                 Copied
               </>
             ) : (
@@ -95,7 +92,7 @@ export function ContactSection() {
                 Copy
               </>
             )}
-          </button>
+          </Button>
         </div>
 
         <form onSubmit={handleSubmit} className="ring-surface space-y-5 p-6">
@@ -170,9 +167,9 @@ export function ContactSection() {
             </p>
           )}
 
-          <button type="submit" disabled={submitting} className="btn-accent">
-            {submitting ? "Sending..." : "Send message"}
-          </button>
+          <Button type="submit" variant="primary" size="md" loading={submitting}>
+            Send message
+          </Button>
         </form>
       </div>
     </SectionRail>

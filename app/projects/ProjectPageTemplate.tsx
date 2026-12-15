@@ -4,6 +4,7 @@ import { getMetric } from "@/content/metrics";
 import { AgentGraph } from "@/components/AgentGraph";
 import { MetricBadge } from "@/components/MetricBadge";
 import { StatusTag } from "@/components/StatusTag";
+import { ButtonLink } from "@/components/ui/button";
 
 interface ProjectPageTemplateProps {
   project: ProjectRecord;
@@ -35,14 +36,15 @@ export default function ProjectPageTemplate({ project }: ProjectPageTemplateProp
           {(project.liveUrl || project.githubUrl) && (
             <div className="flex flex-wrap gap-5 pt-2 text-[14px]">
               {project.liveUrl && (
-                <a
+                <ButtonLink
+                  variant="primary"
+                  size="md"
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-accent"
                 >
                   Live demo
-                </a>
+                </ButtonLink>
               )}
               {project.githubUrl && (
                 <a

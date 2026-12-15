@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { navData } from "@/content/site";
+import { ButtonLink } from "@/components/ui/button";
 
 // Sticky 64px navbar aligned to the 1120px container, with active-section tracking.
 export function Navbar() {
@@ -76,21 +77,19 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="hidden items-center gap-5 min-[901px]:flex">
-          <a
+        <div className="hidden items-center gap-3 min-[901px]:flex">
+          <ButtonLink
+            variant="secondary"
+            size="sm"
             href={navData.resumeHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[14px] text-[var(--text-2)] transition-colors hover:text-[var(--text)]"
           >
             {navData.resumeLabel}
-          </a>
-          <a
-            href={`mailto:${navData.email}`}
-            className="btn-accent px-3.5 py-1.5 text-[14px]"
-          >
+          </ButtonLink>
+          <ButtonLink variant="primary" size="sm" href={`mailto:${navData.email}`}>
             {navData.ctaLabel}
-          </a>
+          </ButtonLink>
         </div>
 
         <button
@@ -118,25 +117,27 @@ export function Navbar() {
                 </a>
               </li>
             ))}
-            <li>
-              <a
+            <li className="flex flex-col gap-2 pt-2">
+              <ButtonLink
+                variant="secondary"
+                size="sm"
                 href={navData.resumeHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="block py-1 text-[15px] text-[var(--text-2)] hover:text-[var(--text)]"
+                className="w-full"
               >
                 {navData.resumeLabel}
-              </a>
-            </li>
-            <li className="pt-2">
-              <a
+              </ButtonLink>
+              <ButtonLink
+                variant="primary"
+                size="sm"
                 href={`mailto:${navData.email}`}
                 onClick={() => setMenuOpen(false)}
-                className="btn-accent w-full text-[14px]"
+                className="w-full"
               >
                 {navData.ctaLabel}
-              </a>
+              </ButtonLink>
             </li>
           </ul>
         </div>
