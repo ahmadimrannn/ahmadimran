@@ -1,99 +1,115 @@
 import Link from "next/link";
-import {
-  earlierBuilds,
-  featuredProjectSlugs,
-  projects,
-  projectsHeading,
-  secondaryProjectSlugs,
-} from "@/content/projects";
+import { earlierBuilds, projects, projectsRail } from "@/content/projects";
 import { getMetric } from "@/content/metrics";
+import { SectionRail } from "@/components/sections/SectionRail";
+import { AgentGraph } from "@/components/AgentGraph";
+import { MetricBadge } from "@/components/MetricBadge";
 
-// Projects section rendering featured cards in the 1100px grid, the Lumen card, and earlier builds.
+// Projects section: four equal stacked rows (SentryLoop, Triax, CogniLead, Lumen)
+// with an AgentGraph on the right (above on mobile) and earlier builds below.
 export function ProjectsSection() {
-  const featured = featuredProjectSlugs.map((slug) => projects[slug]);
-  const secondary = secondaryProjectSlugs.map((slug) => projects[slug]);
-
   return (
-    <section id="projects" className="section-space">
-      <div className="grid-col">
-        <h2 className="type-h2 text-[var(--text)]">{projectsHeading}</h2>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {featured.map((project) => (
-            <article key={project.slug} className="surface-card flex flex-col justify-between p-5">
-              <div className="space-y-4">
-                <div className="type-small flex aspect-video items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 text-center text-[var(--muted)]">
-                  {project.screenshotPlaceholderNote}
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="type-h3 text-[var(--text)]">{project.cardTitle}</h3>
-                  {project.statusNote && (
-                    <p className="type-small text-[var(--muted)]">{project.statusNote}</p>
+    <SectionRail
+      id="projects"
+      heading={projectsRail.heading}
+      description={projectsRail.description}
+    >
+      <div className="divide-y divide-[var(--ring)] border-y border-[var(--ring)]">
+        {projects.map((project) => (
+          <article key={project.slug} className="py-12">
+            <div className="grid grid-cols-1 gap-8 min-[901px]:grid-cols-9 min-[901px]:items-center">
+              {/* Left 5 columns: title, sentence, two tagged numbers, stack, links */}
+              <div className="space-y-4 min-[901px]:col-span-5">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h3 className="type-row-title text-[24px] text-[var(--text)]">
+                    {project.name}
+                  </h3>
+                  {project.status && (
+                    <span className="type-mono-label rounded px-2 py-0.5 text-[var(--text-2)] ring-1 ring-[var(--ring)]">
+                      {project.status}
+                    </span>
                   )}
-                  <p className="type-small text-[var(--muted)]">{project.summary}</p>
                 </div>
 
-                <div className="type-small space-y-1 text-[var(--text)]">
-                  {project.metricIds.map((id) => {
-                    const metric = getMetric(id);
+                <p className="text-[15px] leading-[1.6] text-[var(--text-2)]">
+                  {project.sentence}
+                </p>
+
+                <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+                  {project.metrics.map((metricId) => {
+                    const metric = getMetric(metricId);
                     return (
-                      <p key={metric.id}>
-                        {metric.label}: {metric.value} ({metric.kind})
-                      </p>
+                      <div key={metric.id} className="space-y-1">
+                        <div className="flex items-baseline gap-2">
+                          <span className="type-stat text-[24px] text-[var(--text)]">
+                            {metric.value}
+                          </span>
+                          <MetricBadge metric={metric} />
+                        </div>
+                        <p className="text-[13px] leading-[1.45] text-[var(--text-2)]">
+                          {metric.label}
+                        </p>
+                      </div>
                     );
                   })}
                 </div>
 
-                <p className="type-small text-[var(--muted)]">{project.stack}</p>
+                <p className="type-mono-label text-[var(--text-3)]">{project.stack}</p>
+
+                <div className="flex flex-wrap gap-5 pt-1 text-[14px]">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      Live demo
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      GitHub
+                    </a>
+                  )}
+                  <Link href={`/projects/${project.slug}`} className="text-link">
+                    Read the page
+                  </Link>
+                </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-4 type-small">
-                {project.liveUrl && (
-                  <a href={project.liveUrl} className="accent-link">
-                    Live demo
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a href={project.githubUrl} className="accent-link">
-                    GitHub
-                  </a>
-                )}
-                <Link href={`/projects/${project.slug}`} className="accent-link">
-                  View project
-                </Link>
+              {/* Right 4 columns (above text on mobile): AgentGraph */}
+              <div className="order-first min-[901px]:order-last min-[901px]:col-span-4">
+                <div className="ring-surface p-4">
+                  <AgentGraph title={project.name} graph={project.graph} />
+                </div>
               </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {secondary.map((project) => (
-            <article key={project.slug} className="surface-card p-5 space-y-3">
-              <h3 className="type-h3 text-[var(--text)]">{project.cardTitle}</h3>
-              <p className="type-small text-[var(--muted)]">{project.summary}</p>
-              <p className="type-small text-[var(--muted)]">{project.stack}</p>
-              <div className="type-small">
-                <Link href={`/projects/${project.slug}`} className="accent-link">
-                  View project
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <p className="type-small mt-8 text-[var(--muted)]">
-          Earlier builds:{" "}
-          {earlierBuilds.map((item, idx) => (
-            <span key={item.name}>
-              <a href={item.href} className="accent-link">
-                {item.name}
-              </a>
-              {idx < earlierBuilds.length - 1 ? ", " : ""}
-            </span>
-          ))}
-        </p>
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
+
+      <p className="mt-8 text-[14px] text-[var(--text-2)]">
+        Earlier builds:{" "}
+        {earlierBuilds.map((item, idx) => (
+          <span key={item.name}>
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              {item.name}
+            </a>
+            {idx < earlierBuilds.length - 1 ? ", " : "."}
+          </span>
+        ))}
+      </p>
+    </SectionRail>
   );
 }

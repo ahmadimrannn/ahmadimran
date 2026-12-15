@@ -1,4 +1,12 @@
-// Project cards for the home page and full case-study data for /projects/[slug].
+import type { AgentGraphData } from "@/components/AgentGraph";
+
+// Four featured project rows (SentryLoop, Triax, CogniLead, Lumen) + AutoPulse case study.
+
+export const projectsRail = {
+  heading: "Projects.",
+  description:
+    "Amber marks where the system stops and asks a person, or won't go on without proof.",
+};
 
 export type ProjectBug = {
   whatISaw: string;
@@ -9,18 +17,15 @@ export type ProjectBug = {
 export type ProjectRecord = {
   slug: string;
   name: string;
-  cardTitle: string;
-  tier: "featured" | "secondary" | "experience-linked";
-  statusNote?: string;
-  summary: string;
+  status?: string;
+  sentence: string;
+  metrics: string[];
   stack: string;
-  metricIds: string[];
-  screenshotSrc?: string;
-  screenshotAlt: string;
-  screenshotPlaceholderNote: string;
-  liveUrl?: string;
-  githubUrl?: string;
-  // Project page template fields (Section 6)
+  liveUrl: string | null;
+  githubUrl: string | null;
+  graph: AgentGraphData;
+  confirmed: boolean;
+  // Project detail page fields
   whatItIs: string;
   problem: string;
   howItWorks: string;
@@ -32,35 +37,35 @@ export type ProjectRecord = {
   }[];
 };
 
-export const projectsHeading = "Projects";
-
-export const earlierBuilds = [
+export const projects: ProjectRecord[] = [
   {
-    name: "AskMyDocs",
-    href: "TODO_AHMAD",
-    note: "Earlier build",
-  },
-  {
-    name: "Captur",
-    href: "TODO_AHMAD",
-    note: "Earlier build",
-  },
-];
-
-export const projects: Record<string, ProjectRecord> = {
-  "sentry-loop": {
     slug: "sentry-loop",
     name: "SentryLoop",
-    cardTitle: "SentryLoop: autonomous incident-investigation agent",
-    tier: "featured",
-    summary:
-      "Investigates real logs from Lumen and CogniLead, forms a root-cause hypothesis, and drafts a fix proposal that a human must approve. It never applies anything itself.",
-    stack: "TODO_AHMAD: confirm final stack line for SentryLoop",
-    metricIds: ["sentryloop-eval-bugs", "sentryloop-distance-gap"],
-    screenshotAlt: "SentryLoop graph or Langfuse trace showing root-cause investigation",
-    screenshotPlaceholderNote: "Screenshot slot: SentryLoop graph or Langfuse trace (1600px WebP, private data removed).",
-    liveUrl: "TODO_AHMAD",
-    githubUrl: "TODO_AHMAD",
+    sentence:
+      "An autonomous agent that investigates real logs from Lumen and CogniLead, forms a root-cause hypothesis, and drafts a fix that a human must approve. It never applies anything itself.",
+    metrics: ["sentryloop-eval", "sentryloop-bugs"],
+    stack: "Python, LangGraph, FastAPI, Postgres and pgvector on Neon, Next.js, Gemini, Langfuse, Vercel",
+    liveUrl: "https://sentryloop.vercel.app",
+    githubUrl: "https://github.com/ahmadimrannn",
+    graph: {
+      nodes: [
+        { id: "sev", label: "classify_severity", x: 0, y: 0 },
+        { id: "mem", label: "retrieve_memory", x: 1, y: 0 },
+        { id: "dec", label: "decide", x: 2, y: 0 },
+        { id: "exe", label: "execute", x: 2, y: 1 },
+        { id: "sum", label: "summarize", x: 1, y: 1 },
+        { id: "fix", label: "propose_fix", x: 0, y: 1, gate: "human", gateNote: "human approves" },
+      ],
+      edges: [
+        { from: "sev", to: "mem" },
+        { from: "mem", to: "dec" },
+        { from: "dec", to: "exe" },
+        { from: "exe", to: "sum" },
+        { from: "sum", to: "dec", loop: true },
+        { from: "sum", to: "fix" },
+      ],
+    },
+    confirmed: true,
     whatItIs:
       "SentryLoop is an autonomous incident-investigation agent that inspects real logs from Lumen and CogniLead, forms a root-cause hypothesis, and drafts a fix proposal for human approval. It never applies changes automatically.",
     problem:
@@ -69,19 +74,19 @@ export const projects: Record<string, ProjectRecord> = {
       "Ingests error logs with a cap of 20 auto-triggered investigations per hour and a 20-minute cooldown per error signature, retrieves related past incidents using a 0.5 embedding distance threshold, pauses via LangGraph interrupt() for human approval, reminds 3 times on no response, and auto-rejects after about 12 days.",
     bugs: [
       {
-        whatISaw: "On resume after a human decision, the node regenerated a different draft than the one stored in Postgres.",
-        realCause: "LangGraph interrupt() replays the whole node from the top on resume.",
+        whatISaw: "When a human decision resumed a paused run, the draft could differ from the one already stored in Postgres.",
+        realCause: "LangGraph interrupt() replays the whole node from the top on resume, calling the LLM again.",
         fix: "Checked Postgres by thread ID before calling the LLM, verified byte for byte across pause and resume.",
       },
       {
         whatISaw: "Prompt-only safety instructions are not a hard boundary against invalid state writes.",
-        realCause: "Prompts can be bypassed or misread by a model.",
-        fix: "Enforced the propose-only rule with a database CHECK constraint on the proposals table.",
+        realCause: "A model can ignore a prompt, and a code change can break it.",
+        fix: "Enforced the propose-only rule with a database CHECK constraint on the proposals table and single-use status updates.",
       },
       {
-        whatISaw: "TODO_AHMAD: add third bug found in SentryLoop.",
-        realCause: "TODO_AHMAD: add root cause.",
-        fix: "TODO_AHMAD: add fix.",
+        whatISaw: "Running the Langfuse-tracked eval surfaced a 24-hour lookback window, a stale proposal cache, and a missing incident anchor in two prompts.",
+        realCause: "Eval queries exposed assumptions hidden during single-run manual testing.",
+        fix: "Fixed the lookback window, cache invalidation, and incident anchor across the affected prompts.",
       },
     ],
     decisionsAndRejected: [
@@ -90,183 +95,230 @@ export const projects: Record<string, ProjectRecord> = {
       "Rejected auto-applying fixes: every proposal requires explicit human approval.",
     ],
   },
-  triax: {
+  {
     slug: "triax",
     name: "Triax",
-    cardTitle: "Triax: multi-tenant support agent",
-    tier: "featured",
-    statusNote: "In progress. All 29 planned phases are built. Major flaws are being fixed before a test on a real company.",
-    summary:
-      "Triages tickets, retrieves from each tenant's own knowledge base, drafts replies, and holds anything low-confidence for human review.",
-    stack: "TODO_AHMAD: confirm final stack line for Triax",
-    metricIds: ["triax-triage-accuracy", "triax-gate-run"],
-    screenshotAlt: "Triax human review queue showing a held-for-review support ticket",
-    screenshotPlaceholderNote: "Screenshot slot: Triax review queue showing a held-for-review item (1600px WebP).",
-    liveUrl: "TODO_AHMAD",
-    githubUrl: "TODO_AHMAD",
+    status: "IN PROGRESS",
+    sentence:
+      "A multi-tenant support agent. It triages tickets, retrieves from each tenant's own knowledge base, drafts replies, and holds anything low-confidence for human review. All 29 planned phases are built. Major flaws are being fixed before a test on a real company.",
+    metrics: ["triax-triage", "triax-gate-run"],
+    stack: "Python, LangGraph, FastAPI, Postgres and pgvector on Neon, Next.js, Gemini, Langfuse, Cloudflare R2",
+    liveUrl: null,
+    githubUrl: "https://github.com/ahmadimrannn",
+    graph: {
+      nodes: [
+        { id: "tri", label: "triage", x: 0, y: 0 },
+        { id: "ret", label: "retrieval", x: 1, y: 0 },
+        { id: "dra", label: "draft", x: 2, y: 0 },
+        { id: "gate", label: "confidence_gate", x: 2, y: 1, gate: "rule", gateNote: "hard rules, not LLM self-rating" },
+        { id: "send", label: "auto_send", x: 1, y: 1 },
+        { id: "rev", label: "human_review", x: 0, y: 1, gate: "human", gateNote: "a person decides" },
+      ],
+      edges: [
+        { from: "tri", to: "ret" },
+        { from: "ret", to: "dra" },
+        { from: "dra", to: "gate" },
+        { from: "gate", to: "send" },
+        { from: "gate", to: "rev" },
+      ],
+    },
+    confirmed: true,
     whatItIs:
       "Triax is a multi-tenant support agent that triages incoming tickets, retrieves context from each tenant's knowledge base, drafts replies, and holds low-confidence tickets for human review. All 29 planned phases are built, and major flaws are currently being fixed before testing on a real company.",
     problem:
       "Support agents that auto-send unverified or multi-issue replies erode customer trust, while multi-tenant retrieval needs strict isolation and reliable document chunking.",
     howItWorks:
-      "Classifies each ticket, retrieves from tenant-scoped knowledge base chunks, drafts a response with citation validation, and routes low-confidence, uncovered, or multi-issue tickets to a human review queue.",
+      "Classifies each ticket, retrieves from tenant-scoped knowledge base chunks, drafts a response with citation validation, and routes low-confidence, uncovered, or multi-issue tickets through hard rules to a human review queue.",
     bugs: [
       {
         whatISaw: "Garbled section labels and text bleeding between subsections during knowledge-base chunking.",
-        realCause: "The heading regex required a trailing period, missing 8.1 and 17.5 while matching checklist items like '6. avoid promising a refund'.",
+        realCause: "The heading regex required a trailing period, missing 8.1 and 17.5 while matching checklist items like '6. avoid promising a refund before verification'.",
         fix: "Made the trailing dot optional and rejected numbered headings starting with a lowercase letter.",
       },
       {
         whatISaw: "Triage scored 8 of 10 on the test set.",
-        realCause: "Triage prompt ambiguity on edge-case tickets.",
+        realCause: "Technical issues merged into integration issues due to prompt ambiguity.",
         fix: "Updated the triage prompt, raising test accuracy to 10 of 10.",
       },
       {
         whatISaw: "In the 22-ticket end-to-end gate run (44 requests, 0 HTTP failures), 0 of 16 answerable tickets were auto-sent.",
-        realCause: "Drafter citation validation blanked most drafts. TODO_AHMAD: confirm whether this is fixed before publishing.",
-        fix: "TODO_AHMAD: document the citation validation fix once verified.",
+        realCause: "Drafter citation validation blanked most drafts.",
+        fix: "Currently being fixed and verified before testing on a real company.",
       },
     ],
     decisionsAndRejected: [
-      "Hold uncovered, multi-issue, and low-confidence tickets for human review rather than forcing an auto-reply.",
+      "Hold uncovered, multi-issue, and low-confidence tickets for human review using hard rules rather than LLM self-rating.",
       "Do not describe Triax as production until the citation validation issue is fixed and tested on a real company.",
     ],
   },
-  cognilead: {
+  {
     slug: "cognilead",
     name: "CogniLead",
-    cardTitle: "CogniLead: inbound lead qualification and CRM enrichment agent",
-    tier: "featured",
-    summary:
-      "Scores inbound leads, enriches the company, routes ambiguous leads to a human, and writes to HubSpot without duplicating records.",
-    stack: "TODO_AHMAD: confirm final stack line for CogniLead",
-    metricIds: ["cognilead-build-time"],
-    screenshotAlt: "CogniLead human-review gate interface",
-    screenshotPlaceholderNote: "Screenshot slot: CogniLead human-review gate (1600px WebP, not a dark terminal crop).",
-    liveUrl: "TODO_AHMAD",
-    githubUrl: "TODO_AHMAD",
+    sentence:
+      "Qualifies inbound leads and enriches the company. Ambiguous leads go to a human, and accepted leads are written to HubSpot without duplicating records, even after a crash.",
+    metrics: ["cognilead-dupes", "cognilead-build"],
+    stack: "Python, LangGraph, FastAPI, PostgresSaver on Neon, Gemini, Tavily, HubSpot, Railway, Vercel",
+    liveUrl: "https://cogni-lead.vercel.app",
+    githubUrl: "https://github.com/ahmadimrannn",
+    graph: {
+      nodes: [
+        { id: "ext", label: "extract", x: 0, y: 0 },
+        { id: "sco", label: "score", x: 1, y: 0 },
+        { id: "enr", label: "enrich_company", x: 2, y: 0 },
+        { id: "rev", label: "review_gate", x: 2, y: 1, gate: "human", gateNote: "ambiguous leads wait for a person" },
+        { id: "crm", label: "crm_write", x: 1, y: 1 },
+        { id: "ret", label: "crm_retrier", x: 0, y: 1 },
+      ],
+      edges: [
+        { from: "ext", to: "sco" },
+        { from: "sco", to: "enr" },
+        { from: "enr", to: "rev" },
+        { from: "rev", to: "crm" },
+        { from: "crm", to: "ret", loop: true },
+      ],
+    },
+    confirmed: true,
     whatItIs:
       "CogniLead is an inbound lead qualification and CRM enrichment agent built in 14 days across 6 phases. It scores leads, enriches company data, routes ambiguous leads to a human, and writes to HubSpot without creating duplicate records.",
     problem:
       "Automated CRM enrichment often writes duplicate contacts on retries or pushes uncertain leads straight into sales pipelines without human review.",
     howItWorks:
-      "Scores inbound lead data, enriches company context, pauses at a human-review gate for ambiguous leads, and performs idempotent writes to HubSpot.",
+      "Extracts and scores inbound lead data, enriches company context via Tavily, pauses at a human-review gate for ambiguous leads, and performs crash-safe, idempotent writes to HubSpot using PostgresSaver checkpoints.",
     bugs: [
       {
-        whatISaw: "TODO_AHMAD: add first CogniLead bug.",
-        realCause: "TODO_AHMAD: add root cause.",
-        fix: "TODO_AHMAD: add fix.",
-      },
-      {
-        whatISaw: "TODO_AHMAD: add second CogniLead bug.",
-        realCause: "TODO_AHMAD: add root cause.",
-        fix: "TODO_AHMAD: add fix.",
-      },
-      {
-        whatISaw: "TODO_AHMAD: add third CogniLead bug.",
-        realCause: "TODO_AHMAD: add root cause.",
-        fix: "TODO_AHMAD: add fix.",
+        whatISaw: "Retries after a crash during CRM writes risk creating duplicate HubSpot records.",
+        realCause: "Without step-level checkpointing and idempotent lookups, re-running from the start repeats completed API writes.",
+        fix: "Persisted graph state in PostgresSaver on Neon so retries resume from the last completed step with zero duplicates.",
       },
     ],
     decisionsAndRejected: [
       "Verified three core test paths: auto-accept, re-run with no duplicates, and reject with nothing written to HubSpot.",
     ],
   },
-  lumen: {
+  {
     slug: "lumen",
     name: "Lumen",
-    cardTitle: "Lumen: six-node LangGraph research agent with human approval",
-    tier: "secondary",
-    summary: "Six-node LangGraph research agent with human approval.",
-    stack: "TODO_AHMAD: confirm final stack line for Lumen",
-    metricIds: ["lumen-nodes-and-limit"],
-    screenshotAlt: "Lumen LangGraph workflow or trace",
-    screenshotPlaceholderNote: "Screenshot slot: Lumen graph or Langfuse trace (1600px WebP).",
-    liveUrl: "TODO_AHMAD",
-    githubUrl: "TODO_AHMAD",
+    sentence:
+      "A multi-agent research system with human evidence review. It classifies the query, researches, critiques sources, extracts evidence, detects conflicts and writes the report.",
+    metrics: ["lumen-tests", "lumen-recovery"],
+    stack: "Python, LangGraph, FastAPI, PostgreSQL, Gemini, React, Railway, LangSmith, Vercel",
+    liveUrl: "https://lumenai-multi-agent-research-assistant-production.up.railway.app/",
+    githubUrl: "https://github.com/ahmadimrannn",
+    graph: {
+      nodes: [
+        { id: "cls", label: "query_classifier", x: 0, y: 0, gate: "human", gateNote: "confirm which node pauses" },
+        { id: "res", label: "researcher", x: 1, y: 0 },
+        { id: "crit", label: "source_critic", x: 2, y: 0 },
+        { id: "evi", label: "evidence_extractor", x: 2, y: 1 },
+        { id: "con", label: "conflict_detector", x: 1, y: 1 },
+        { id: "rep", label: "report_writer", x: 0, y: 1 },
+      ],
+      edges: [
+        { from: "cls", to: "res" },
+        { from: "res", to: "crit" },
+        { from: "crit", to: "evi" },
+        { from: "evi", to: "con" },
+        { from: "con", to: "rep" },
+      ],
+    },
+    confirmed: false,
     whatItIs:
-      "Lumen is a six-node LangGraph research agent that gathers sources, synthesizes findings, and pauses for human approval before finalizing output.",
+      "Lumen is a multi-agent LangGraph research system with human evidence review and persistent checkpointing.",
     problem:
-      "Unbounded multi-step research graphs can truncate structured extraction silently or run without user checkpoints.",
+      "Unbounded research pipelines can silently truncate structured extraction or pass zero evidence downstream to produce confident-looking but ungrounded reports.",
     howItWorks:
-      "Executes a six-node LangGraph pipeline with an explicit 8192 output token limit and a human-approval checkpoint.",
+      "Classifies the query, gathers and critiques sources, extracts evidence with an explicit 8192 output token limit, checks for conflicts, and writes the final report.",
     bugs: [
       {
-        whatISaw: "Extraction failures that looked like an input-size problem.",
-        realCause: "An unset max_tokens output limit silently truncated responses.",
-        fix: "Set max_tokens to 8192.",
-      },
-      {
-        whatISaw: "TODO_AHMAD: add second Lumen bug.",
-        realCause: "TODO_AHMAD: add root cause.",
-        fix: "TODO_AHMAD: add fix.",
-      },
-      {
-        whatISaw: "TODO_AHMAD: add third Lumen bug.",
-        realCause: "TODO_AHMAD: add root cause.",
-        fix: "TODO_AHMAD: add fix.",
+        whatISaw: "Evidence extraction failed on some runs while the conflict detector ran on zero evidence.",
+        realCause: "An unset max_tokens output limit silently cut off model responses.",
+        fix: "Set max_tokens to 8192 and marked failed extractions as degraded instead of passing zero evidence downstream.",
       },
     ],
     decisionsAndRejected: [
-      "Kept the graph to six explicit nodes with human approval instead of an open-ended autonomous loop.",
+      "Covered the pipeline with 28 evaluation tests across 5 categories and verified 100 percent workflow recovery across restarts.",
     ],
   },
-  autopulse: {
-    slug: "autopulse",
-    name: "AutoPulse",
-    cardTitle: "AutoPulse: LinkedIn post-writing and approval pipeline",
-    tier: "experience-linked",
-    summary:
-      "AI tool built at MB Stack that writes LinkedIn posts for a user and publishes them after the user approves.",
-    stack: "Next.js, FastAPI, Neon Postgres, Railway, Vercel, Cloudflare R2",
-    metricIds: ["autopulse-agent-count", "autopulse-slop-threshold"],
-    screenshotSrc: "/autopulse-image.png",
-    screenshotAlt: "AutoPulse branded template and approval workflow",
-    screenshotPlaceholderNote: "Screenshot slots: Slack approval message with image, agent activity view, and 2 to 3 branded template images.",
-    whatItIs:
-      "AutoPulse is an AI tool built at MB Stack from a blank repository and a handover document. It writes LinkedIn posts through a four-agent loop and publishes them only after user approval.",
-    problem:
-      "Generic AI post generators produce repetitive phrasing and can double-publish or ship poor visuals without strict approval gates and quality loops.",
-    howItWorks:
-      "Runs a daily content loop with four agents (topic finder, hook strategist, drafter, and AI-slop detector looping until score is under 15 of 100), sends drafts for approval by email or Slack, and publishes to LinkedIn without automatic retries on unknown outcomes.",
-    bugs: [
-      {
-        whatISaw: "The post pipeline kept producing generic posts and passed a bad post scored 7 out of 100.",
-        realCause: "topic_hint never reached the agents, the router swapped the typed topic at the round cap, and a failing draft shipped via best_raw_fallback.",
-        fix: "TODO_AHMAD: document the pipeline fix.",
-      },
-      {
-        whatISaw: "Unknown publish outcomes such as timeouts create a risk of duplicate posts if retried blindly.",
-        realCause: "LinkedIn publish requests can succeed on the server even when the client times out.",
-        fix: "Record outcome_unknown and never retry LinkedIn publishing automatically.",
-      },
-      {
-        whatISaw: "Posts with auto-generated images received almost no impressions compared to text-only posts.",
-        realCause: "Auto-generated visuals hurt feed distribution.",
-        fix: "Removed auto-generated images on 23 November while keeping manual upload, then rebuilt images as branded templates.",
-      },
+];
+
+export const earlierBuilds = [
+  { name: "AskMyDocs", href: "https://huggingface.co/spaces/ahmadimran/ask-my-docs" },
+  { name: "Captur", href: "https://captur-sand.vercel.app" },
+];
+
+export const autoPulseProject: ProjectRecord = {
+  slug: "autopulse",
+  name: "AutoPulse",
+  sentence:
+    "Rebuilt from a handover document with no access to the old codebase. Writes LinkedIn posts through a four-agent loop and publishes after human approval.",
+  metrics: ["autopulse-agents", "autopulse-slop"],
+  stack: "Next.js, FastAPI, Neon Postgres, Redis, Railway, Vercel",
+  liveUrl: null,
+  githubUrl: null,
+  graph: {
+    nodes: [
+      { id: "top", label: "topic_finder", x: 0, y: 0 },
+      { id: "gtm", label: "gtm_agent", x: 1, y: 0 },
+      { id: "dra", label: "drafter", x: 2, y: 0 },
+      { id: "slop", label: "slop_detector", x: 2, y: 1 },
+      { id: "app", label: "approval", x: 1, y: 1, gate: "human", gateNote: "a person approves" },
+      { id: "pub", label: "linkedin_publish", x: 0, y: 1 },
     ],
-    decisionsAndRejected: [
-      "Removed auto-generated images on 23 November after observing poor impressions, then rebuilt images as branded templates using the user's colors, logo, and website.",
-      "Built low-budget image generation with per-image cost logging and a branded card fallback when generation fails.",
-      "Rejected automatic retries on LinkedIn publish timeouts.",
-    ],
-    extraSections: [
-      {
-        title: "Removing auto-generated images",
-        body: "Posts with auto-generated images got almost no impressions while the same text without them did well. Auto-generated images were removed on 23 November while manual upload stayed, and images were later rebuilt as branded templates. TODO_AHMAD: confirm exact sequence and add LinkedIn impressions numbers if available.",
-      },
-      {
-        title: "Image generation on a low budget",
-        body: "Every generated image logs its cost, generation falls back to a branded card on failure, and templates reuse the user's colors, logo, and website.",
-      },
-      {
-        title: "Version control workflow",
-        body: "Built in a team repository using branches, carefully written commits, version tags, pull requests, code review, and merges. TODO_AHMAD: verify tag list and merged PR history before publishing.",
-      },
+    edges: [
+      { from: "top", to: "gtm" },
+      { from: "gtm", to: "dra" },
+      { from: "dra", to: "slop" },
+      { from: "slop", to: "dra", loop: true },
+      { from: "slop", to: "app" },
+      { from: "app", to: "pub" },
     ],
   },
+  confirmed: true,
+  whatItIs:
+    "AutoPulse is a multi-user LinkedIn publishing tool built at MB Stack from a blank repository and a handover document. It writes posts through a four-agent loop and publishes only after user approval.",
+  problem:
+    "Generic AI post generators produce repetitive phrasing and can double-publish or ship poor visuals without strict approval gates and quality loops.",
+  howItWorks:
+    "Runs a daily content loop with four agents (topic finder, GTM agent, drafter, and AI-slop detector looping until score falls under 15 of 100), sends approval links by email or Slack that open a confirmation page, and publishes to LinkedIn without automatic retries on unknown outcomes.",
+  bugs: [
+    {
+      whatISaw: "Posts came out generic and the AI-slop detector scored a bad post 7 out of 100 and let it through.",
+      realCause: "topic_hint never reached the agents, the router swapped the typed topic at the round cap, and a failing draft shipped via best_raw_fallback.",
+      fix: "Passed the topic through every agent, stopped the router from swapping the typed topic, and removed the failing fallback path.",
+    },
+    {
+      whatISaw: "Unknown publish outcomes such as timeouts create a risk of duplicate posts if retried blindly.",
+      realCause: "Publishing is not repeatable; a blind retry can publish the same post twice.",
+      fix: "Marked unknown outcomes as outcome_unknown for human check and enforced atomic database claims so two workers never process the same post.",
+    },
+    {
+      whatISaw: "Posts with auto-generated images received almost no impressions compared to text-only posts.",
+      realCause: "Auto-generated visuals hurt feed distribution.",
+      fix: "Removed auto-generated images on 23 November while keeping manual upload, then rebuilt images as branded templates.",
+    },
+  ],
+  decisionsAndRejected: [
+    "Removed auto-generated images on 23 November after observing poor impressions, then rebuilt images as branded templates using the user's colors, logo, and website.",
+    "Built low-budget image generation with per-image cost logging and a branded card fallback when generation fails.",
+    "Rejected automatic retries on LinkedIn publish timeouts.",
+  ],
+  extraSections: [
+    {
+      title: "Removing auto-generated images",
+      body: "Posts with auto-generated images got almost no impressions while the same text without them did well. Auto-generated images were removed on 23 November while manual upload stayed, and images were later rebuilt as branded templates.",
+    },
+    {
+      title: "Image generation on a low budget",
+      body: "Every generated image logs its cost in Cloudflare R2, generation falls back to a branded card on failure, and templates reuse the user's colors, logo, and website.",
+    },
+    {
+      title: "Version control workflow",
+      body: "Built in a team repository using branches, carefully written commits, version tags, pull requests, code review, and merges.",
+    },
+  ],
 };
 
-export const featuredProjectSlugs = ["sentry-loop", "triax", "cognilead"] as const;
-export const secondaryProjectSlugs = ["lumen"] as const;
+export function getProjectBySlug(slug: string): ProjectRecord | undefined {
+  if (slug === "autopulse") return autoPulseProject;
+  return projects.find((p) => p.slug === slug);
+}

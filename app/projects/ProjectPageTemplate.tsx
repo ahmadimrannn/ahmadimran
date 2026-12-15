@@ -1,179 +1,149 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Project } from "@/lib/constants";
-import { ShimmerButton } from "@/components/ui/shimmer-button";
+import type { ProjectRecord } from "@/content/projects";
+import { getMetric } from "@/content/metrics";
+import { AgentGraph } from "@/components/AgentGraph";
+import { MetricBadge } from "@/components/MetricBadge";
 
 interface ProjectPageTemplateProps {
-    project: Project;
+  project: ProjectRecord;
 }
 
+// Shared template for /projects/[slug] pages using the v2 dark design system.
 export default function ProjectPageTemplate({ project }: ProjectPageTemplateProps) {
-    const renderContentOrPlaceholder = (content?: string) => {
-        if (!content || content.trim() === "") {
-            return (
-                <p className="font-geist font-normal text-base leading-[1.6] text-[#5A5A5A] dark:text-[#A0A0A0] italic">
-                    Content coming soon
-                </p>
-            );
-        }
+  const projectMetrics = project.metrics.map((id) => getMetric(id));
 
-        return (
-            <p className="font-geist font-normal text-base leading-[1.6] text-[#5A5A5A] dark:text-[#A0A0A0]">
-                {content}
-            </p>
-        );
-    };
+  return (
+    <main className="min-h-screen bg-[var(--bg)] py-16 text-[var(--text)]">
+      <div className="site-container max-w-[820px] space-y-12">
+        <div>
+          <Link href="/#projects" className="text-link text-[14px]">
+            Back to projects
+          </Link>
+        </div>
 
-    return (
-        <main className="w-full min-h-screen bg-[#FAFAF8] dark:bg-[#000000] text-[#0A0A0A] dark:text-[#F5F5F5] transition-colors py-12 sm:py-20 px-6 sm:px-8 md:px-12">
-            <div className="max-w-4xl mx-auto space-y-12 sm:space-y-16">
-                {/* Back Button */}
-                <div>
-                    <Link
-                        href="/#projects"
-                        className="inline-flex items-center gap-2 font-geist font-normal text-sm text-[#5A5A5A] dark:text-[#A0A0A0] hover:text-[#2CB86E] dark:hover:text-[#3DDC84] transition-colors"
-                    >
-                        <svg
-                            className="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            viewBox="0 0 24 24"
-                        >
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                        </svg>
-                        <span>Back</span>
-                    </Link>
-                </div>
+        <header className="space-y-4 border-b border-[var(--ring)] pb-8">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="type-hero text-[40px] sm:text-[52px] text-[var(--text)]">
+              {project.name}
+            </h1>
+            {project.status && (
+              <span className="type-mono-label rounded px-2 py-0.5 text-[var(--text-2)] ring-1 ring-[var(--ring)]">
+                {project.status}
+              </span>
+            )}
+          </div>
+          <p className="type-lead text-[var(--text-2)]">{project.whatItIs}</p>
+          <p className="type-mono-label text-[var(--text-3)]">{project.stack}</p>
 
-                {/* Header Section */}
-                <header className="space-y-6">
-                    <div className="space-y-2">
-                        <h1 className="font-manrope text-3xl sm:text-4xl md:text-5xl font-normal tracking-tighter text-[#0A0A0A] dark:text-[#F5F5F5]">
-                            {project.name}
-                        </h1>
-                        <p className="font-geist text-lg sm:text-xl font-normal text-[#5A5A5A] dark:text-[#A0A0A0] leading-[1.6]">
-                            {project.tagline}
-                        </p>
-                    </div>
-
-                    {/* Tech Stack Tags */}
-                    <div className="flex flex-wrap gap-2">
-                        {project.stack.map((item) => (
-                            <span
-                                key={item}
-                                className="font-geist text-xs font-normal px-2.5 py-1 rounded-md bg-[#FFFFFF] dark:bg-[#0D0D0D] text-[#5A5A5A] dark:text-[#A0A0A0] border border-[#E5E5E0] dark:border-[#1A1A1A]"
-                            >
-                                {item}
-                            </span>
-                        ))}
-                    </div>
-
-                    {/* Action Links */}
-                    <div className="flex flex-wrap items-center gap-2 pt-2">
-                        {project.liveUrl && (
-                            <a
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-geist text-sm font-normal px-4 py-2 rounded-md text-[#FFFFFF] dark:text-[#000000] transition-colors inline-flex items-center gap-1.5"
-                            >
-                                <ShimmerButton>
-                                    <span>Live Demo</span>
-                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                    </svg>
-                                </ShimmerButton>
-                            </a>
-                        )}
-                        {project.githubUrl && (
-                            <a
-                                href={project.githubUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-geist text-sm font-normal px-6 py-3 rounded-full bg-[#FFFFFF] dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F5F5F5] border border-[#E5E5E0] dark:border-[#252525] hover:border-[#2CB86E] dark:hover:border-[#3DDC84] hover:text-[#2CB86E] dark:hover:text-[#3DDC84] transition-colors inline-flex items-center gap-1.5"
-                            >
-                                <span>GitHub Repo</span>
-                                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                </svg>
-                            </a>
-                        )}
-                    </div>
-                </header>
-
-                {/* Fixed Aspect Ratio Image Container */}
-                <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-[#E5E5E0] dark:border-[#1A1A1A] bg-[#FFFFFF] dark:bg-[#0D0D0D]">
-                    <Image
-                        src={project.image}
-                        alt={`${project.name} interface preview`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 900px"
-                        className="object-cover"
-                        priority
-                    />
-                </div>
-
-                {/* Content Sections */}
-                <div className="space-y-12 sm:space-y-16">
-                    {/* The Problem */}
-                    <section className="space-y-3">
-                        <h2 className="font-manrope text-xl sm:text-2xl font-normal tracking-tighter text-[#0A0A0A] dark:text-[#F5F5F5]">
-                            The Problem
-                        </h2>
-                        {renderContentOrPlaceholder(project.problem)}
-                    </section>
-
-                    {/* The Solution */}
-                    <section className="space-y-3">
-                        <h2 className="font-manrope text-xl sm:text-2xl font-normal tracking-tighter text-[#0A0A0A] dark:text-[#F5F5F5]">
-                            The Solution
-                        </h2>
-                        {renderContentOrPlaceholder(project.solution)}
-                    </section>
-
-                    {/* Tech Stack Breakdown */}
-                    <section className="space-y-3">
-                        <h2 className="font-manrope text-xl sm:text-2xl font-normal tracking-tighter text-[#0A0A0A] dark:text-[#F5F5F5]">
-                            Tech Stack
-                        </h2>
-                        <div className="flex flex-wrap gap-2 pt-1">
-                            {project.stack.map((item) => (
-                                <span
-                                    key={item}
-                                    className="font-geist text-sm font-normal px-3 py-1.5 rounded-md bg-[#FFFFFF] dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F5F5F5] border border-[#E5E5E0] dark:border-[#1A1A1A]"
-                                >
-                                    {item}
-                                </span>
-                            ))}
-                        </div>
-                    </section>
-
-                    {/* A Real Bug, In Detail */}
-                    <section className="space-y-4 p-6 sm:p-8 rounded-lg bg-[#FFFFFF] dark:bg-[#0D0D0D] border border-[#E5E5E0] dark:border-[#1A1A1A]">
-                        <h2 className="font-manrope text-xl sm:text-2xl font-normal tracking-tighter text-[#0A0A0A] dark:text-[#F5F5F5]">
-                            A Real Bug, In Detail
-                        </h2>
-                        {renderContentOrPlaceholder(project.bug)}
-                    </section>
-
-                    {/* Decisions and Tradeoffs */}
-                    <section className="space-y-3">
-                        <h2 className="font-manrope text-xl sm:text-2xl font-normal tracking-tighter text-[#0A0A0A] dark:text-[#F5F5F5]">
-                            Decisions and Tradeoffs
-                        </h2>
-                        {renderContentOrPlaceholder(project.decisions)}
-                    </section>
-
-                    {/* Lessons Learned */}
-                    <section className="space-y-3">
-                        <h2 className="font-manrope text-xl sm:text-2xl font-normal tracking-tighter text-[#0A0A0A] dark:text-[#F5F5F5]">
-                            Lessons Learned
-                        </h2>
-                        {renderContentOrPlaceholder(project.lessons)}
-                    </section>
-                </div>
+          {(project.liveUrl || project.githubUrl) && (
+            <div className="flex flex-wrap gap-5 pt-2 text-[14px]">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-accent"
+                >
+                  Live demo
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link self-center"
+                >
+                  GitHub
+                </a>
+              )}
             </div>
-        </main>
-    );
+          )}
+        </header>
+
+        <section className="space-y-3">
+          <h2 className="type-rail text-[var(--text)]">The problem</h2>
+          <p className="text-[var(--text-2)]">{project.problem}</p>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="type-rail text-[var(--text)]">How it works</h2>
+          <p className="text-[var(--text-2)]">{project.howItWorks}</p>
+          <div className="ring-surface p-5">
+            <AgentGraph title={project.name} graph={project.graph} />
+          </div>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="type-rail text-[var(--text)]">Bugs found</h2>
+          <div className="divide-y divide-[var(--ring)] border-y border-[var(--ring)]">
+            {project.bugs.map((bug, idx) => (
+              <div key={idx} className="space-y-2 py-5">
+                <p className="text-[15px] text-[var(--text-2)]">
+                  <span className="type-mono-label mr-2 text-[var(--text-3)]">
+                    What I saw:
+                  </span>
+                  {bug.whatISaw}
+                </p>
+                <p className="text-[15px] text-[var(--text-2)]">
+                  <span className="type-mono-label mr-2 text-[var(--text-3)]">
+                    Real cause:
+                  </span>
+                  {bug.realCause}
+                </p>
+                <p className="text-[15px] text-[var(--text-2)]">
+                  <span className="type-mono-label mr-2 text-[var(--accent)]">Fix:</span>
+                  {bug.fix}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="type-rail text-[var(--text)]">Decisions and what I rejected</h2>
+          <ul className="list-disc space-y-2 pl-5 text-[var(--text-2)]">
+            {project.decisionsAndRejected.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        {project.extraSections?.map((sec) => (
+          <section key={sec.title} className="space-y-3">
+            <h2 className="type-rail text-[var(--text)]">{sec.title}</h2>
+            <p className="text-[var(--text-2)]">{sec.body}</p>
+          </section>
+        ))}
+
+        <section className="space-y-4">
+          <h2 className="type-rail text-[var(--text)]">Numbers</h2>
+          <div className="grid grid-cols-1 border-y border-[var(--ring)] sm:grid-cols-2">
+            {projectMetrics.map((metric, idx) => (
+              <div
+                key={metric.id}
+                className={`py-5 ${
+                  idx > 0
+                    ? "border-t border-[var(--ring)] sm:border-l sm:border-t-0 sm:pl-6"
+                    : ""
+                } ${idx === 0 ? "sm:pr-6" : ""}`}
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="type-stat text-[var(--text)]">{metric.value}</span>
+                  <MetricBadge metric={metric} />
+                </div>
+                <p className="mt-2 text-[14px] text-[var(--text-2)]">{metric.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <div className="border-t border-[var(--ring)] pt-8">
+          <Link href="/#projects" className="text-link text-[14px]">
+            Back to projects
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
 }

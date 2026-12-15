@@ -1,8 +1,9 @@
+import { notFound } from "next/navigation";
 import ProjectPageTemplate from "../ProjectPageTemplate";
-import { getProjectByPath } from "@/lib/constants";
+import { getProjectBySlug } from "@/content/projects";
 
 export default function LumenPage() {
-  const project = getProjectByPath("lumen");
-  if (!project) return null;
+  const project = getProjectBySlug("lumen");
+  if (!project) notFound();
   return <ProjectPageTemplate project={project} />;
 }
