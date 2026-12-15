@@ -35,22 +35,32 @@ export const autoPulseExperience = {
   rows: [
     {
       label: "SHIPPED",
+      dot: "green" as const,
+      lead: "Version 1, end to end.",
       text: "Authentication (Neon Auth), onboarding, LinkedIn connect, a daily content loop, and email and Slack approval before anything is published.",
     },
     {
       label: "AGENTS",
+      dot: "amber" as const,
+      lead: "Four agents in a loop.",
       text: "A topic finder, a GTM agent, a drafter and an AI-slop detector that loop until the score falls below 15 out of 100, using each user's uploaded playbooks, business details and custom instructions.",
     },
     {
       label: "SAFEGUARDS",
+      dot: "amber" as const,
+      lead: "Three guards on publishing.",
       text: "Atomic database claims so two workers never process the same post. No automatic retry when a LinkedIn publish outcome is unknown. Approval links that open a page, so email scanners cannot approve a post.",
     },
     {
       label: "IMAGES",
-      text: "OpenAI image generation stored in Cloudflare R2, with per-image cost logging, the user's brand colors, logo and website in each image, and a fallback card when generation fails. The budget was very low and I still met management's expectations.",
+      dot: "muted" as const,
+      lead: "Image generation on a very low budget.",
+      text: "Stored in Cloudflare R2, with per-image cost logging, the user's brand colors, logo and website in each image, and a fallback card when generation fails. I still met management's expectations.",
     },
     {
       label: "PLATFORM",
+      dot: "blue" as const,
+      lead: "Quotas, billing and an admin panel.",
       text: "Redis caching, plan-based quotas and rate limits, token and cost logging, pricing, checkout (Easypaisa and JazzCash QR payments approved by an admin), and an admin panel with a plan editor, support tickets, payment void and CSV export.",
     },
   ],

@@ -45,21 +45,37 @@ export function ExperienceSection() {
           ))}
         </div>
 
-        {/* Five structured mono-label rows */}
+        {/* Five structured mono-label rows with lead phrases and colored dots */}
         <div className="divide-y divide-[var(--ring)] border-b border-[var(--ring)]">
-          {autoPulseExperience.rows.map((row) => (
-            <div
-              key={row.label}
-              className="grid grid-cols-1 gap-2 py-4 min-[901px]:grid-cols-12 min-[901px]:gap-6"
-            >
-              <div className="type-mono-label text-[var(--text-3)] min-[901px]:col-span-3 min-[901px]:pt-1">
-                {row.label}
+          {autoPulseExperience.rows.map((row) => {
+            const dotColor =
+              row.dot === "green"
+                ? "var(--green)"
+                : row.dot === "amber"
+                  ? "var(--amber)"
+                  : row.dot === "blue"
+                    ? "var(--blue)"
+                    : "var(--text-3)";
+
+            return (
+              <div
+                key={row.label}
+                className="grid grid-cols-1 gap-2 py-4 min-[901px]:grid-cols-12 min-[901px]:gap-6"
+              >
+                <div className="type-mono-label flex items-center gap-2 text-[var(--text-3)] min-[901px]:col-span-3 min-[901px]:self-start min-[901px]:pt-1">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: dotColor }}
+                  />
+                  {row.label}
+                </div>
+                <p className="text-[15px] leading-[1.6] text-[var(--text-2)] min-[901px]:col-span-9">
+                  <span className="text-[var(--text)]">{row.lead}</span> {row.text}
+                </p>
               </div>
-              <p className="text-[15px] leading-[1.6] text-[var(--text-2)] min-[901px]:col-span-9">
-                {row.text}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="space-y-3 text-[15px] text-[var(--text-2)]">
