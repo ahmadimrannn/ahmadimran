@@ -19,7 +19,7 @@ export function ProjectsSection() {
           <article key={project.slug} className="py-12">
             <div className="grid grid-cols-1 gap-8 min-[901px]:grid-cols-9 min-[901px]:items-center">
               {/* Left 5 columns: title, sentence, two tagged numbers, stack, links */}
-              <div className="space-y-4 min-[901px]:col-span-5">
+              <div className="min-w-0 space-y-4 min-[901px]:col-span-5">
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="type-row-title text-[24px] text-[var(--text)]">
                     {project.name}
@@ -84,7 +84,7 @@ export function ProjectsSection() {
               </div>
 
               {/* Right 4 columns (above text on mobile): AgentGraph */}
-              <div className="order-first min-[901px]:order-last min-[901px]:col-span-4">
+              <div className="order-first min-w-0 min-[901px]:order-last min-[901px]:col-span-4">
                 <div className="ring-surface p-4">
                   <AgentGraph title={project.name} graph={project.graph} />
                 </div>

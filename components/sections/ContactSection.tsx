@@ -75,7 +75,7 @@ export function ContactSection() {
         <div className="flex flex-wrap items-center gap-4">
           <a
             href={`mailto:${contactData.email}`}
-            className="text-[22px] tracking-[-0.02em] text-[var(--text)] underline decoration-[var(--ring)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)] sm:text-[28px]"
+            className="break-all text-[22px] tracking-[-0.02em] text-[var(--text)] underline decoration-[var(--ring)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)] sm:break-normal sm:text-[28px]"
           >
             {contactData.email}
           </a>

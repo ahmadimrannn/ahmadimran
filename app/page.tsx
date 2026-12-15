@@ -11,7 +11,7 @@ import { Footer } from "@/components/sections/Footer";
 // Home page orchestrator rendering all sections in the v2 order.
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)]">
       <GridLines />
       <Navbar />
       <main id="main-content" className="relative z-10">
