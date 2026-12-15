@@ -5,11 +5,13 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { failureLogRail, failures, type Failure } from "@/content/failures";
 import { SectionRail } from "@/components/sections/SectionRail";
+import { StatusTag } from "@/components/StatusTag";
+import { RichText } from "@/components/RichText";
 
 type FilterKey = "All" | Failure["project"];
 const filterOrder: FilterKey[] = ["All", "Lumen", "SentryLoop", "Triax", "AutoPulse"];
 
-// Failure log section: filterable log rows with two-column expanded details.
+// Failure log section: filterable log rows with kind/fixed tags, colored dots, and RichText.
 export function FailureLogSection() {
   const [activeFilter, setActiveFilter] = useState<FilterKey>("All");
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
@@ -67,6 +69,8 @@ export function FailureLogSection() {
       <div className="border-t border-[var(--ring)]">
         {visibleEntries.map((entry) => {
           const isOpen = Boolean(openIds[entry.id]);
+          const leftBarColor =
+            entry.kind === "bug" ? "border-l-[var(--red)]" : "border-l-[var(--amber)]";
 
           return (
             <div key={entry.id} className="border-b border-[var(--ring)]">
@@ -86,10 +90,20 @@ export function FailureLogSection() {
                   </span>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-4">
-                  <span className="type-mono-label hidden text-[var(--text-2)] sm:inline">
+                <div className="flex shrink-0 items-center gap-2.5">
+                  <span className="type-mono-label hidden text-[var(--text-2)] md:inline">
                     {entry.project}
                   </span>
+                  <StatusTag
+                    color={entry.kind === "bug" ? "red" : "amber"}
+                    label={entry.kind === "bug" ? "BUG" : "DESIGN RULE"}
+                    className="hidden sm:inline-flex"
+                  />
+                  <StatusTag
+                    color="green"
+                    label="FIXED"
+                    className="hidden sm:inline-flex"
+                  />
                   <ChevronRight
                     aria-hidden="true"
                     className={`h-4 w-4 text-[var(--text-3)] transition-transform duration-150 ${
@@ -105,16 +119,31 @@ export function FailureLogSection() {
                 className="accordion-panel"
               >
                 <div className="accordion-panel-inner">
-                  <div className="px-3 pb-6 pt-2">
+                  <div className={`ml-3 border-l-2 pl-4 pb-6 pt-2 ${leftBarColor}`}>
+                    <div className="mb-4 flex flex-wrap items-center gap-2 sm:hidden">
+                      <span className="type-mono-label text-[var(--text-2)]">
+                        {entry.project}
+                      </span>
+                      <StatusTag
+                        color={entry.kind === "bug" ? "red" : "amber"}
+                        label={entry.kind === "bug" ? "BUG" : "DESIGN RULE"}
+                      />
+                      <StatusTag color="green" label="FIXED" />
+                    </div>
+
                     <div className="grid grid-cols-1 gap-6 border-t border-[var(--ring)] pt-5 min-[901px]:grid-cols-2 min-[901px]:gap-0">
-                      {/* Left column: What I saw & What I assumed */}
+                      {/* Left column: What I saw (red dot) & What I assumed */}
                       <div className="space-y-4 min-[901px]:pr-6">
                         <div>
-                          <div className="type-mono-label text-[var(--text-3)]">
+                          <div className="type-mono-label flex items-center gap-2 text-[var(--text-3)]">
+                            <span
+                              aria-hidden="true"
+                              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--red)]"
+                            />
                             What I saw
                           </div>
                           <p className="mt-1.5 text-[15px] leading-[1.6] text-[var(--text-2)]">
-                            {entry.saw}
+                            <RichText text={entry.saw} />
                           </p>
                         </div>
                         <div>
@@ -122,31 +151,31 @@ export function FailureLogSection() {
                             What I assumed
                           </div>
                           <p className="mt-1.5 text-[15px] leading-[1.6] text-[var(--text-2)]">
-                            {entry.assumed}
+                            <RichText text={entry.assumed} />
                           </p>
                         </div>
                       </div>
 
-                      {/* Right column: The real cause & The fix */}
+                      {/* Right column: The real cause & The fix (green dot) */}
                       <div className="space-y-4 border-t border-[var(--ring)] pt-4 min-[901px]:border-l min-[901px]:border-t-0 min-[901px]:pl-6 min-[901px]:pt-0">
                         <div>
                           <div className="type-mono-label text-[var(--text-3)]">
                             The real cause
                           </div>
                           <p className="mt-1.5 text-[15px] leading-[1.6] text-[var(--text-2)]">
-                            {entry.cause}
+                            <RichText text={entry.cause} />
                           </p>
                         </div>
                         <div>
                           <div className="type-mono-label flex items-center gap-2 text-[var(--text-3)]">
                             <span
                               aria-hidden="true"
-                              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--green)]"
                             />
                             The fix
                           </div>
                           <p className="mt-1.5 text-[15px] leading-[1.6] text-[var(--text-2)]">
-                            {entry.fix}
+                            <RichText text={entry.fix} />
                           </p>
                         </div>
                       </div>
