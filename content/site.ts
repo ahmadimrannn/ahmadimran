@@ -10,20 +10,40 @@ export const siteMeta = {
 export const navData = {
   brand: "Ahmad Imran",
   links: [
-    { label: "Failures", href: "#failure-log" },
-    { label: "Work", href: "#experience" },
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
+    { label: "Failures", href: "#failure-log", sectionId: "failure-log" },
+    { label: "Experience", href: "#experience", sectionId: "experience" },
+    { label: "Projects", href: "#projects", sectionId: "projects" },
+    { label: "About", href: "#about", sectionId: "about" },
   ],
+  resumeLabel: "Resume",
+  resumeHref: "/Ahmad_Imran_Resume.pdf",
+  ctaLabel: "Email me",
   email: "ahmadimran67208@gmail.com",
 };
 
 export const heroData = {
-  headline: "I build systems that know when to ask, decide, and hand over.",
+  headlinePrefix: "I build systems that know when to ask, decide, and ",
+  headlineAccent: "hand over.",
   subheadline:
-    "Agentic AI engineer in Gujranwala, Pakistan. AI Engineer Intern at MB Stack, where I built AutoPulse from a blank repository. Now building Triax, a support agent that holds low-confidence answers for human review.",
-  ctaLabel: "Read the failure log",
-  ctaHref: "#failure-log",
+    "Agentic AI engineer in Gujranwala, Pakistan. I build agents that decide at runtime and hand the risky calls to a person.",
+  primaryCtaLabel: "Read the failure log",
+  primaryCtaHref: "#failure-log",
+  secondaryCtaLabel: "See projects",
+  secondaryCtaHref: "#projects",
+  facts: [
+    {
+      label: "NOW",
+      text: "Building Triax, a support agent that holds low-confidence answers for human review.",
+    },
+    {
+      label: "AT MB STACK",
+      text: "AI Engineer Intern, October 2026 to January 2027. Built AutoPulse, Prospex and a WhatsApp booking bot.",
+    },
+    {
+      label: "LOOKING FOR",
+      text: "An AI engineering role or contract work on agents that need guardrails and human review.",
+    },
+  ],
 };
 
 export const aboutData = {
@@ -31,7 +51,7 @@ export const aboutData = {
   paragraphs: [
     "My first portfolio was tutorial projects. A mentor told me straight that it had no original work, so I deleted it and started again from blank repositories.",
     "I still work that way: build a rough version, find where it breaks, fix the weakest part, repeat.",
-    "I'm 18, based in Gujranwala, and starting a BS in Computer Science with an AI specialization at the University of the Punjab. I began in web development (React, Next.js, Node.js), moved through cloud computing, then into agentic AI after a mentor pointed me there. What I care about now is agents where the model decides what to do at runtime, with guardrails, evals, human approval before anything ships, and memory that survives between runs.",
+    "I'm 18, based in Gujranwala, and starting a BS in Computer Science with an AI specialization at the University of the Punjab. I began in web development (React, Next.js, Node.js), moved through cloud computing, then into agentic AI after a mentor pointed me there.",
   ],
 };
 
@@ -49,5 +69,7 @@ export const footerData = {
   githubLabel: "GitHub",
   githubUrl: "https://github.com/ahmadimrannn",
   linkedinLabel: "LinkedIn",
-  linkedinUrl: "TODO_AHMAD",
+  linkedinUrl: "https://www.linkedin.com/in/ahmadimrannn/",
+  resumeLabel: "Resume",
+  resumeHref: "/Ahmad_Imran_Resume.pdf",
 };

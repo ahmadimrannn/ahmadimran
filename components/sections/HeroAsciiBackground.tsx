@@ -8,8 +8,8 @@ const GradientASCII = dynamic(() => import("@/components/GradientASCII"), {
   ssr: false,
 });
 
-// Renders the animated GradientASCII background on capable non-touch devices,
-// and falls back to a static gradient on reduced-motion or touch devices.
+// Full-hero GradientASCII background with strongest glow behind/right of the headline,
+// fading over the bottom 25 percent, and static fallback for reduced-motion or touch devices.
 export function HeroAsciiBackground() {
   const [useStaticFallback, setUseStaticFallback] = useState(true);
 
@@ -23,8 +23,8 @@ export function HeroAsciiBackground() {
   }, []);
 
   const maskStyle = {
-    maskImage: "linear-gradient(to bottom, black 60%, transparent)",
-    WebkitMaskImage: "linear-gradient(to bottom, black 60%, transparent)",
+    maskImage: "linear-gradient(to bottom, black 75%, transparent 100%)",
+    WebkitMaskImage: "linear-gradient(to bottom, black 75%, transparent 100%)",
   };
 
   if (useStaticFallback) {
@@ -35,7 +35,7 @@ export function HeroAsciiBackground() {
         style={{
           ...maskStyle,
           background:
-            "radial-gradient(ellipse 75% 60% at 70% 35%, rgba(245, 165, 36, 0.16), rgba(19, 19, 21, 0.4) 55%, transparent 80%)",
+            "radial-gradient(ellipse 65% 55% at 72% 38%, rgba(245, 165, 36, 0.24), rgba(245, 165, 36, 0.06) 48%, transparent 78%)",
         }}
       />
     );
@@ -44,22 +44,33 @@ export function HeroAsciiBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 opacity-45"
+      className="pointer-events-none absolute inset-0"
       style={maskStyle}
     >
-      <GradientASCII
-        colors={["#0B0B0C", "#2A1B07", "#F5A524", "#131315"]}
-        shape="horizon"
-        cellSize={14}
-        glyphOpacity={0.55}
-        gradientOpacity={0.45}
-        glow={0.35}
-        speed={0.8}
-        mouseInteraction={true}
-        clickEffect="none"
-        intro={false}
-        dpr={1.5}
-        className="h-full w-full"
+      <div className="absolute inset-0 opacity-75">
+        <GradientASCII
+          colors={["#08090A", "#3B260A", "#F5A524", "#1A140B"]}
+          shape="rise"
+          cellSize={14}
+          density={0.9}
+          glyphOpacity={0.75}
+          gradientOpacity={0.62}
+          glow={0.5}
+          speed={0.75}
+          mouseInteraction={true}
+          clickEffect="none"
+          intro={false}
+          dpr={1.5}
+          className="h-full w-full"
+        />
+      </div>
+      {/* Subtle left-side scrim so the left edge of the headline stays crisp at any cursor position */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(8, 9, 10, 0.72) 0%, rgba(8, 9, 10, 0.35) 55%, rgba(8, 9, 10, 0.1) 100%)",
+        }}
       />
     </div>
   );
