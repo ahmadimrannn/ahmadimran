@@ -1,81 +1,84 @@
 import type { Metadata } from "next";
-import { Manrope, Geist } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Analytics } from '@vercel/analytics/next';
+import localFont from "next/font/local";
+import { Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
-import "./globals.css";
 import Script from "next/script";
+import { siteMeta } from "@/content/site";
+import "./globals.css";
 
-const manrope = Manrope({
-    variable: "--font-manrope",
-    subsets: ["latin"],
+// Satoshi loaded locally from public/fonts/ (weights 400, 500, 700 only).
+const satoshi = localFont({
+  src: [
+    {
+      path: "../public/fonts/Satoshi-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/Satoshi-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/Satoshi-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-satoshi",
+  display: "swap",
 });
 
-const geistSans = Geist({
-    variable: "--font-geist",
-    subsets: ["latin"],
+// Mono font used only for code snippets and trace blocks.
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
-
 
 export const metadata: Metadata = {
-    title: "Ahmad Imran | Agentic AI Engineer & Autonomous Systems Architect",
-    description:
-        "This is my production portfolio. I Engineer Autonomous multi-agent systems, LangGraph pipelines, real-time voice agents, and deterministic LLM architectures from 0 to 1.",
-    keywords: [
-        "Agentic AI Engineer",
-        "LangGraph",
-        "FastAPI",
-        "Postgres",
-        "pgvector",
-        "LiveKit",
-        "Voice AI",
-        "Autonomous Agents",
-    ],
-    authors: [{ name: "Ahmad Imran" }],
-    openGraph: {
-        title: "Ahmad Imran | Agentic AI Engineer",
-        description:
-            "Engineering AI Agents for Real-World Action",
-        type: "website",
-    },
-    verification: {
-        google: "VMDzTCjPuPvMQv8nE4t_obHGaCBtmmY28Bm3IwrfeME",
-    },
+  title: siteMeta.title,
+  description: siteMeta.description,
+  authors: [{ name: "Ahmad Imran" }],
+  openGraph: {
+    title: siteMeta.title,
+    description: siteMeta.description,
+    type: "website",
+  },
+  verification: {
+    google: "VMDzTCjPuPvMQv8nE4t_obHGaCBtmmY28Bm3IwrfeME",
+  },
 };
 
 export default function RootLayout({
-    children,
+  children,
 }: {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }) {
-    return (
-        <html
-            lang="en"
-            suppressHydrationWarning
-            className={`${geistSans.variable} ${manrope.variable} font-sans h-full antialiased`}
-        >
-            <head>
-                <Script
-                    src="https://www.googletagmanager.com/gtag/js?id=G-T582FH00TY"
-                    strategy="afterInteractive"
-                />
-                <Script id="google-analytics" strategy="afterInteractive">
-                    {`
-                    window.dataLayer = window.dataLayer || [];
-                    function gtag(){dataLayer.push(arguments);}
-                    gtag('js', new Date());
-
-                    gtag('config', 'G-T582FH00TY');
-                `}
-                </Script>
-            </head>
-            <body className="min-h-screen bg-(--bg) text-(--text) transition-colors duration-300 selection:bg-emerald-500/30 selection:text-emerald-500" suppressHydrationWarning>
-                <ThemeProvider>
-                    {children}
-                    <Toaster position="bottom-right" richColors />
-                </ThemeProvider>
-                <Analytics />
-            </body>
-        </html>
-    );
+  return (
+    <html
+      lang="en"
+      className={`${satoshi.variable} ${geistMono.variable} dark h-full antialiased`}
+    >
+      <head>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-T582FH00TY"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-T582FH00TY');
+          `}
+        </Script>
+      </head>
+      <body className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-sans selection:bg-[#F5A524]/30 selection:text-[#F5A524]">
+        {children}
+        <Toaster position="bottom-right" />
+        <Analytics />
+      </body>
+    </html>
+  );
 }

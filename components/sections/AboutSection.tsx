@@ -1,13 +1,15 @@
 import { aboutData } from "@/content/site";
 
-// About section rendering the three plain paragraphs from content/site.ts.
+// About section rendering the three plain paragraphs in the 720px reading column.
 export function AboutSection() {
   return (
-    <section id="about">
-      <div>
-        <h2>{aboutData.heading}</h2>
+    <section id="about" className="section-space">
+      <div className="reading-col space-y-5">
+        <h2 className="type-h2 text-[var(--text)]">{aboutData.heading}</h2>
         {aboutData.paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+          <p key={paragraph} className="text-[var(--muted)]">
+            {paragraph}
+          </p>
         ))}
       </div>
     </section>

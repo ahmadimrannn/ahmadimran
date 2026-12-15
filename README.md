@@ -37,7 +37,7 @@ Each project card on the homepage links to a full detail page (`/projects/<proje
 - **Framework:** Next.js (App Router), TypeScript
 - **Styling:** Tailwind CSS
 - **Components:** shadcn/ui as the base layer, with select components adapted from Magic UI, Aceternity UI, and 21st.dev
-- **Fonts:** Geist (headings, `tracking-tighter`, no bold weight) and Inter (body text)
+- **Fonts:** Satoshi (self-hosted from Fontshare under the ITF Free Font License FFL v2.0, see `public/Satoshi_Complete/License/FFL.txt`) and Geist Mono for code and traces.
 - **Motion:** Framer Motion
 - **Deployment:** Vercel
 
