@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { navData } from "@/content/site";
 
@@ -42,9 +43,17 @@ export function Navbar() {
       >
         <a
           href="#top"
-          className="text-[16px] tracking-[-0.015em] text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          className="inline-flex items-center gap-2.5 text-[16px] tracking-[-0.015em] text-[var(--text)] transition-colors hover:text-[var(--accent)]"
         >
-          {navData.brand}
+          <Image
+            src="/ahmad-imran-header.png"
+            alt="Ahmad Imran"
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-full object-cover ring-1 ring-[var(--ring)]"
+            priority
+          />
+          <span>{navData.brand}</span>
         </a>
 
         <ul className="hidden items-center gap-7 min-[901px]:flex">
