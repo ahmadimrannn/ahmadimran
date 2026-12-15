@@ -103,7 +103,7 @@ export function Navbar() {
           >
             {navData.resumeLabel}
           </ButtonLink>
-          <ButtonLink variant="primary" size="sm" href={`mailto:${navData.email}`}>
+          <ButtonLink variant="primary" size="sm" href={navData.callLink}>
             {navData.ctaLabel}
           </ButtonLink>
         </div>
