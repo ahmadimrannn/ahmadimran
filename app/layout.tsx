@@ -27,6 +27,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteMeta.url),
   title: siteMeta.title,
   description: siteMeta.description,
   authors: [{ name: "Ahmad Imran" }],

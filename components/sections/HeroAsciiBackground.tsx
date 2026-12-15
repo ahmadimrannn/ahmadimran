@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 
 // Load GradientASCII only on the client so it never blocks first paint.
@@ -8,19 +8,38 @@ const GradientASCII = dynamic(() => import("@/components/GradientASCII"), {
   ssr: false,
 });
 
+function subscribeToMediaChanges(callback: () => void) {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const coarse = window.matchMedia("(pointer: coarse)");
+  const noHover = window.matchMedia("(hover: none)");
+
+  reduced.addEventListener("change", callback);
+  coarse.addEventListener("change", callback);
+  noHover.addEventListener("change", callback);
+
+  return () => {
+    reduced.removeEventListener("change", callback);
+    coarse.removeEventListener("change", callback);
+    noHover.removeEventListener("change", callback);
+  };
+}
+
+function getStaticFallbackSnapshot() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouchDevice =
+    window.matchMedia("(pointer: coarse)").matches ||
+    window.matchMedia("(hover: none)").matches;
+  return reducedMotion || isTouchDevice;
+}
+
 // Full-hero GradientASCII background with strongest glow behind/right of the headline,
 // fading over the bottom 25 percent, and static fallback for reduced-motion or touch devices.
 export function HeroAsciiBackground() {
-  const [useStaticFallback, setUseStaticFallback] = useState(true);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isTouchDevice =
-      window.matchMedia("(pointer: coarse)").matches ||
-      window.matchMedia("(hover: none)").matches;
-
-    setUseStaticFallback(reducedMotion || isTouchDevice);
-  }, []);
+  const useStaticFallback = useSyncExternalStore(
+    subscribeToMediaChanges,
+    getStaticFallbackSnapshot,
+    () => true
+  );
 
   const maskStyle = {
     maskImage: "linear-gradient(to bottom, black 75%, transparent 100%)",
