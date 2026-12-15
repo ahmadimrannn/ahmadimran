@@ -19,12 +19,6 @@ export function StatCell({ metric, className = "" }: StatCellProps) {
     const el = containerRef.current;
     if (!el) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) {
-      setFilled(true);
-      return;
-    }
-
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -32,7 +26,7 @@ export function StatCell({ metric, className = "" }: StatCellProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
 
     observer.observe(el);
@@ -83,30 +77,33 @@ export function StatCell({ metric, className = "" }: StatCellProps) {
             </div>
           )}
 
-          {metric.viz.type === "segments" && (
-            <div
-              className="grid gap-[2px]"
-              style={{
-                gridTemplateColumns: `repeat(${metric.viz.total}, minmax(0, 1fr))`,
-              }}
-              aria-hidden="true"
-            >
-              {Array.from({ length: metric.viz.total }).map((_, idx) => {
-                const isActive = filled && idx < metric.viz!.filled;
-                return (
-                  <span
-                    key={idx}
-                    className="h-[6px] rounded-[2px] transition-colors duration-[600ms] ease-[cubic-bezier(0.2,0,0,1)]"
-                    style={{
-                      backgroundColor: isActive
-                        ? "var(--green)"
-                        : "rgba(255,255,255,0.08)",
-                    }}
-                  />
-                );
-              })}
-            </div>
-          )}
+          {metric.viz.type === "segments" && (() => {
+            const { filled: segmentsFilled, total } = metric.viz;
+            return (
+              <div
+                className="grid gap-[2px]"
+                style={{
+                  gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`,
+                }}
+                aria-hidden="true"
+              >
+                {Array.from({ length: total }).map((_, idx) => {
+                  const isActive = filled && idx < segmentsFilled;
+                  return (
+                    <span
+                      key={idx}
+                      className="h-[6px] rounded-[2px] transition-colors duration-[600ms] ease-[cubic-bezier(0.2,0,0,1)]"
+                      style={{
+                        backgroundColor: isActive
+                          ? "var(--green)"
+                          : "rgba(255,255,255,0.08)",
+                      }}
+                    />
+                  );
+                })}
+              </div>
+            );
+          })()}
 
           {metric.viz.type === "threshold" && (
             <div className="space-y-1.5">
