@@ -7,14 +7,14 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[calc(100svh-64px)] flex-col justify-end overflow-hidden pt-16"
+      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pt-24"
     >
       <HeroAsciiBackground />
 
       <div className="site-container relative z-10 flex flex-1 flex-col justify-end">
         <div className="grid grid-cols-1 gap-8 pb-12 pt-16 min-[901px]:grid-cols-12 min-[901px]:pb-16">
           <div className="min-[901px]:col-span-10">
-            <h1 className="type-hero text-[var(--text)]">
+            <h3 className="type-hero text-[var(--text)]">
               {heroData.headlinePrefix}
               <span
                 className="bg-clip-text text-transparent"
@@ -24,7 +24,7 @@ export function HeroSection() {
               >
                 {heroData.headlineAccent}
               </span>
-            </h1>
+            </h3>
 
             <p className="type-lead mt-6 max-w-[560px] text-[var(--text-2)]">
               {heroData.subheadline}
@@ -47,8 +47,8 @@ export function HeroSection() {
             <div
               key={fact.label}
               className={`py-5 ${idx > 0
-                  ? "border-t border-[var(--ring)] min-[901px]:border-l min-[901px]:border-t-0 min-[901px]:pl-6"
-                  : ""
+                ? "border-t border-[var(--ring)] min-[901px]:border-l min-[901px]:border-t-0 min-[901px]:pl-6"
+                : ""
                 } ${idx < heroData.facts.length - 1 ? "min-[901px]:pr-6" : ""}`}
             >
               <div className="type-mono-label text-[var(--text-3)]">{fact.label}</div>

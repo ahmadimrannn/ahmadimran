@@ -10,6 +10,16 @@ import { ButtonLink } from "@/components/ui/button";
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const sections = navData.links
@@ -37,7 +47,13 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--ring)] bg-[var(--bg)]">
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-150 ${
+        scrolled || menuOpen
+          ? "border-b border-[var(--ring)] bg-[rgba(8,9,10,0.72)] backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
       <nav
         aria-label="Primary navigation"
         className="site-container flex h-16 items-center justify-between gap-4"
