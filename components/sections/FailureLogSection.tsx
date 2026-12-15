@@ -21,19 +21,19 @@ export function FailureLogSection() {
               </summary>
               <div className="mt-4 space-y-3 text-[var(--muted)]">
                 <p>
-                  <strong className="font-medium text-[var(--text)]">What I saw:</strong>{" "}
+                  <span className="text-[var(--text)]">What I saw:</span>{" "}
                   {entry.whatISaw}
                 </p>
                 <p>
-                  <strong className="font-medium text-[var(--text)]">What I assumed:</strong>{" "}
+                  <span className="text-[var(--text)]">What I assumed:</span>{" "}
                   {entry.whatIAssumed}
                 </p>
                 <p>
-                  <strong className="font-medium text-[var(--text)]">The real cause:</strong>{" "}
+                  <span className="text-[var(--text)]">The real cause:</span>{" "}
                   {entry.realCause}
                 </p>
                 <p>
-                  <strong className="font-medium text-[var(--text)]">The fix:</strong>{" "}
+                  <span className="text-[var(--text)]">The fix:</span>{" "}
                   {entry.fix}
                 </p>
                 {entry.snippetCode && (
@@ -42,7 +42,7 @@ export function FailureLogSection() {
                   </pre>
                 )}
                 <p className="type-small">
-                  <strong className="font-medium text-[var(--text)]">Project:</strong>{" "}
+                  <span className="text-[var(--text)]">Project:</span>{" "}
                   <Link href={`/projects/${entry.projectSlug}`} className="accent-link">
                     {entry.projectName}
                   </Link>

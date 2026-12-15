@@ -58,7 +58,7 @@ export function ExperienceSection() {
           <div className="grid gap-4 md:grid-cols-2">
             {otherBuilds.map((build) => (
               <article key={build.id} className="surface-card p-5 space-y-2">
-                <h4 className="font-medium text-[var(--text)]">{build.name}</h4>
+                <h4 className="tracking-[-0.015em] text-[var(--text)]">{build.name}</h4>
                 <p className="type-small text-[var(--muted)]">{build.description}</p>
                 <p className="type-small text-[var(--muted)]">
                   Cleared to show: {build.clearedToShow}

@@ -7,22 +7,12 @@ import Script from "next/script";
 import { siteMeta } from "@/content/site";
 import "./globals.css";
 
-// Satoshi loaded locally from public/fonts/ (weights 400, 500, 700 only).
+// Satoshi Regular loaded locally from public/fonts/ (weight 400 only).
 const satoshi = localFont({
   src: [
     {
       path: "../public/fonts/Satoshi-Regular.woff2",
       weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/Satoshi-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/Satoshi-Bold.woff2",
-      weight: "700",
       style: "normal",
     },
   ],

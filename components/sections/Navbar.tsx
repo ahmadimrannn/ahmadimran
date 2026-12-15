@@ -16,7 +16,7 @@ export function Navbar() {
       >
         <a
           href="#top"
-          className="text-[16px] font-medium text-[var(--text)] hover:text-[var(--accent)]"
+          className="text-[16px] font-normal tracking-[-0.015em] text-[var(--text)] hover:text-[var(--accent)]"
         >
           {navData.brand}
         </a>
