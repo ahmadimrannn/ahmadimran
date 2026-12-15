@@ -148,7 +148,7 @@ export function Navbar() {
               <ButtonLink
                 variant="primary"
                 size="sm"
-                href="https://cal.com/ahmad-imran/ai-automation-call"
+                href={navData.callLink}
                 onClick={() => setMenuOpen(false)}
                 className="w-full"
               >
