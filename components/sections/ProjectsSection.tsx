@@ -4,6 +4,7 @@ import { getMetric } from "@/content/metrics";
 import { SectionRail } from "@/components/sections/SectionRail";
 import { AgentGraph } from "@/components/AgentGraph";
 import { MetricBadge } from "@/components/MetricBadge";
+import { StatusTag } from "@/components/StatusTag";
 
 // Projects section: four equal stacked rows (SentryLoop, Triax, CogniLead, Lumen)
 // with an AgentGraph on the right (above on mobile) and earlier builds below.
@@ -25,9 +26,7 @@ export function ProjectsSection() {
                     {project.name}
                   </h3>
                   {project.status && (
-                    <span className="type-mono-label rounded px-2 py-0.5 text-[var(--text-2)] ring-1 ring-[var(--ring)]">
-                      {project.status}
-                    </span>
+                    <StatusTag color="blue" label={project.status} />
                   )}
                 </div>
 

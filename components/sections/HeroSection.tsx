@@ -15,7 +15,14 @@ export function HeroSection() {
           <div className="min-[901px]:col-span-10">
             <h1 className="type-hero text-[var(--text)]">
               {heroData.headlinePrefix}
-              <span className="text-[var(--accent)]">{heroData.headlineAccent}</span>
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage: "linear-gradient(90deg, #F5A524, #FFD27A)",
+                }}
+              >
+                {heroData.headlineAccent}
+              </span>
             </h1>
 
             <p className="type-lead mt-6 max-w-[560px] text-[var(--text-2)]">
@@ -38,11 +45,10 @@ export function HeroSection() {
           {heroData.facts.map((fact, idx) => (
             <div
               key={fact.label}
-              className={`py-5 ${
-                idx > 0
+              className={`py-5 ${idx > 0
                   ? "border-t border-[var(--ring)] min-[901px]:border-l min-[901px]:border-t-0 min-[901px]:pl-6"
                   : ""
-              } ${idx < heroData.facts.length - 1 ? "min-[901px]:pr-6" : ""}`}
+                } ${idx < heroData.facts.length - 1 ? "min-[901px]:pr-6" : ""}`}
             >
               <div className="type-mono-label text-[var(--text-3)]">{fact.label}</div>
               <p className="mt-2 text-[14px] leading-[1.55] text-[var(--text-2)]">

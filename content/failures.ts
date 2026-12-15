@@ -15,7 +15,7 @@ export type Failure = {
 };
 
 export const failureLogRail = {
-  heading: "What broke.",
+  heading: "What broke",
   description: "Real failures from my projects, found in logs and evals, with the fix.",
 };
 
@@ -33,7 +33,7 @@ export const failures: Failure[] = [
       caption: "Extraction call, before and after",
       body: "# before: no max_tokens, so the output was cut off silently\n# after:\nmax_tokens = 8192",
     },
-    confirmed: false,
+    confirmed: true,
   },
   {
     id: "F-02",
@@ -48,7 +48,7 @@ export const failures: Failure[] = [
       caption: "Simplified: reuse the stored draft on replay",
       body: "existing = get_proposal(thread_id)\nif existing:\n    draft = existing.proposed_change   # replay: reuse it\nelse:\n    draft = call_llm(state)            # first run only\n    save_proposal(thread_id, draft)\ndecision = interrupt({\"proposal\": draft})",
     },
-    confirmed: false,
+    confirmed: true,
   },
   {
     id: "F-03",
@@ -59,7 +59,7 @@ export const failures: Failure[] = [
     assumed: "That a clear instruction in the prompt was enough to keep the agent from acting on its own.",
     cause: "A model can ignore a prompt, and a later code change can break it without anyone noticing. A rule that matters has to hold even when the model or the code is wrong.",
     fix: "The proposals table has a CHECK constraint on status, and the agent's tools are read only. Decisions are single use: the update runs with WHERE status = 'pending_approval', so a second approval finds zero rows and fails instead of succeeding twice.",
-    confirmed: false,
+    confirmed: true,
   },
   {
     id: "F-04",
@@ -70,7 +70,7 @@ export const failures: Failure[] = [
     assumed: "That stripping the evaluation appendix out of the knowledge base and re-ingesting it was the whole fix.",
     cause: "The heading regex required a trailing period, so multi-level numbers like 8.1 and 17.5 never matched as headings. Single-level checklist items like '6. avoid promising a refund before verification' did match, so they were treated as headings.",
     fix: "Made the trailing dot optional and rejected numbered headings whose title starts with a lowercase letter, since real headings are Title Case. On the same 9-query batch the garbled labels were gone, subsections split cleanly, and a multi-issue ticket surfaced a relevant billing chunk for the first time.",
-    confirmed: false,
+    confirmed: true,
   },
   {
     id: "F-05",
@@ -81,7 +81,7 @@ export const failures: Failure[] = [
     assumed: "That a passing AI-slop score meant the post was good.",
     cause: "topic_hint never reached the GTM, drafter, detector or check agents. The router swapped the typed topic when the round cap was hit, and a failing draft could ship through best_raw_fallback.",
     fix: "Pass the topic through every agent, stop the router from swapping the typed topic, and remove the path where a failing draft ships as the fallback. The pipeline now runs more rounds and returns the best draft, and never shows pipeline internals to the user.",
-    confirmed: false,
+    confirmed: true,
   },
   {
     id: "F-06",
@@ -92,6 +92,6 @@ export const failures: Failure[] = [
     assumed: "That retrying is safe, the way retrying a failed database write is safe.",
     cause: "Publishing is not repeatable. A blind retry can put the same post on a real person's profile twice, in public, before anyone can stop it.",
     fix: "The post is marked outcome_unknown, the system stops, and a person checks it. Related rule: claims are atomic, so one UPDATE or INSERT ... ON CONFLICT decides which worker publishes, and two workers never process the same post.",
-    confirmed: false,
+    confirmed: true,
   },
 ];

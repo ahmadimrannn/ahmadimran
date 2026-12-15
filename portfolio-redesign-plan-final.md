@@ -166,9 +166,9 @@ Why Experience sits after the Failure Log: two of the failure entries come from 
 
 ### 5.1 Hero
 
-**Headline:** I build systems that know when to ask, decide, and hand over.
+**Headline:** I build AI systems that take repetetive work off your team.
 
-**Line under it:** Agentic AI engineer in Gujranwala, Pakistan. AI Engineer Intern at MB Stack, where I built AutoPulse from a blank repository. Now building Triax, a support agent that holds low-confidence answers for human review.
+**Line under it:** Agentic AI engineer in Pakistan. AI Engineer Intern at MB Stack, where I built AutoPulse from a blank repository. Now building Triax, a support agent that holds low-confidence answers for human review.
 
 **Button:** "Read the failure log" (smooth scroll to section 2).
 

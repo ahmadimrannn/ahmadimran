@@ -22,8 +22,8 @@ export const navData = {
 };
 
 export const heroData = {
-  headlinePrefix: "I build systems that know when to ask, decide, and ",
-  headlineAccent: "hand over.",
+  headlinePrefix: "I build AI agents that do the repetitive work, and ",
+  headlineAccent: "stop to ask a person when they should.",
   subheadline:
     "Agentic AI engineer in Gujranwala, Pakistan. I build agents that decide at runtime and hand the risky calls to a person.",
   primaryCtaLabel: "Read the failure log",

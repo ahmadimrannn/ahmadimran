@@ -3,7 +3,7 @@ import type { AgentGraphData } from "@/components/AgentGraph";
 // Experience data for MB Stack (AutoPulse, Prospex, WhatsApp Bot).
 
 export const experienceRail = {
-  heading: "Experience.",
+  heading: "Experience",
   description: "AI Engineer Intern at MB Stack, Gujranwala. October 2026 to January 2027.",
 };
 

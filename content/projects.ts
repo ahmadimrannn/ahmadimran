@@ -3,7 +3,7 @@ import type { AgentGraphData } from "@/components/AgentGraph";
 // Four featured project rows (SentryLoop, Triax, CogniLead, Lumen) + AutoPulse case study.
 
 export const projectsRail = {
-  heading: "Projects.",
+  heading: "Projects",
   description:
     "Amber marks where the system stops and asks a person, or won't go on without proof.",
 };

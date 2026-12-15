@@ -16,10 +16,27 @@
   --ring: rgba(255, 255, 255, 0.09);
   --grid-line: rgba(255, 255, 255, 0.045);
   --text: rgba(255, 255, 255, 0.92);
-  --text-2: rgba(255, 255, 255, 0.68);
+  --text-2: rgba(255, 255, 255, 0.74);
   --text-3: rgba(255, 255, 255, 0.48);
   --accent: #f5a524;
   --accent-bg: rgba(245, 165, 36, 0.12);
+
+  /* Semantic data colors */
+  --green: #3dd68c;
+  --green-bg: rgba(61, 214, 140, 0.12);
+  --green-ring: rgba(61, 214, 140, 0.32);
+
+  --amber: #f5a524;
+  --amber-bg: rgba(245, 165, 36, 0.12);
+  --amber-ring: rgba(245, 165, 36, 0.32);
+
+  --red: #ff6b5e;
+  --red-bg: rgba(255, 107, 94, 0.12);
+  --red-ring: rgba(255, 107, 94, 0.32);
+
+  --blue: #6ea8ff;
+  --blue-bg: rgba(110, 168, 255, 0.12);
+  --blue-ring: rgba(110, 168, 255, 0.32);
 
   /* Map shadcn semantic variables */
   --background: #08090a;
@@ -258,6 +275,54 @@ summary:focus-visible,
 .text-link:hover {
   color: var(--accent);
   text-decoration-color: var(--accent);
+}
+
+/* Status tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tag-green {
+  color: var(--green);
+  background: var(--green-bg);
+  box-shadow: 0 0 0 1px var(--green-ring);
+}
+
+.tag-amber {
+  color: var(--amber);
+  background: var(--amber-bg);
+  box-shadow: 0 0 0 1px var(--amber-ring);
+}
+
+.tag-red {
+  color: var(--red);
+  background: var(--red-bg);
+  box-shadow: 0 0 0 1px var(--red-ring);
+}
+
+.tag-blue {
+  color: var(--blue);
+  background: var(--blue-bg);
+  box-shadow: 0 0 0 1px var(--blue-ring);
 }
 
 /* Smooth CSS grid-row accordion */

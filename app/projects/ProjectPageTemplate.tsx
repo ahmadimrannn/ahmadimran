@@ -3,6 +3,7 @@ import type { ProjectRecord } from "@/content/projects";
 import { getMetric } from "@/content/metrics";
 import { AgentGraph } from "@/components/AgentGraph";
 import { MetricBadge } from "@/components/MetricBadge";
+import { StatusTag } from "@/components/StatusTag";
 
 interface ProjectPageTemplateProps {
   project: ProjectRecord;
@@ -26,11 +27,7 @@ export default function ProjectPageTemplate({ project }: ProjectPageTemplateProp
             <h1 className="type-hero text-[40px] sm:text-[52px] text-[var(--text)]">
               {project.name}
             </h1>
-            {project.status && (
-              <span className="type-mono-label rounded px-2 py-0.5 text-[var(--text-2)] ring-1 ring-[var(--ring)]">
-                {project.status}
-              </span>
-            )}
+            {project.status && <StatusTag color="blue" label={project.status} />}
           </div>
           <p className="type-lead text-[var(--text-2)]">{project.whatItIs}</p>
           <p className="type-mono-label text-[var(--text-3)]">{project.stack}</p>
