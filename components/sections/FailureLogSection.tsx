@@ -1,57 +1,183 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { failureEntries, failureLogHeading, failureLogSubheading } from "@/content/failures";
+import { ChevronRight } from "lucide-react";
+import { failureLogRail, failures, type Failure } from "@/content/failures";
+import { SectionRail } from "@/components/sections/SectionRail";
 
-// Failure log section rendering all six project failures from content/failures.ts.
+type FilterKey = "All" | Failure["project"];
+const filterOrder: FilterKey[] = ["All", "Lumen", "SentryLoop", "Triax", "AutoPulse"];
+
+// Failure log section: filterable log rows with two-column expanded details.
 export function FailureLogSection() {
-  return (
-    <section id="failure-log" className="section-space">
-      <div className="reading-col">
-        <h2 className="type-h2 text-[var(--text)]">{failureLogHeading}</h2>
-        <p className="mt-3 text-[var(--muted)]">{failureLogSubheading}</p>
+  const [activeFilter, setActiveFilter] = useState<FilterKey>("All");
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>({
+    [failures[0].id]: true,
+  });
 
-        <div className="mt-10 space-y-4">
-          {failureEntries.map((entry, index) => (
-            <details
-              key={entry.id}
-              open={index === 0}
-              className="surface-card p-5"
+  const visibleEntries =
+    activeFilter === "All"
+      ? failures
+      : failures.filter((item) => item.project === activeFilter);
+
+  const countFor = (key: FilterKey) =>
+    key === "All"
+      ? failures.length
+      : failures.filter((item) => item.project === key).length;
+
+  const toggleRow = (id: string) => {
+    setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  return (
+    <SectionRail
+      id="failure-log"
+      heading={failureLogRail.heading}
+      description={failureLogRail.description}
+    >
+      {/* Plain text project filters with counts */}
+      <div
+        role="tablist"
+        aria-label="Filter failures by project"
+        className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2"
+      >
+        {filterOrder.map((key) => {
+          const isActive = activeFilter === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveFilter(key)}
+              className={`pb-1 text-[14px] transition-colors ${
+                isActive
+                  ? "border-b border-[var(--accent)] text-[var(--text)]"
+                  : "border-b border-transparent text-[var(--text-2)] hover:text-[var(--text)]"
+              }`}
             >
-              <summary className="type-h3 cursor-pointer list-none text-[var(--text)]">
-                {entry.title}
-              </summary>
-              <div className="mt-4 space-y-3 text-[var(--muted)]">
-                <p>
-                  <span className="text-[var(--text)]">What I saw:</span>{" "}
-                  {entry.whatISaw}
-                </p>
-                <p>
-                  <span className="text-[var(--text)]">What I assumed:</span>{" "}
-                  {entry.whatIAssumed}
-                </p>
-                <p>
-                  <span className="text-[var(--text)]">The real cause:</span>{" "}
-                  {entry.realCause}
-                </p>
-                <p>
-                  <span className="text-[var(--text)]">The fix:</span>{" "}
-                  {entry.fix}
-                </p>
-                {entry.snippetCode && (
-                  <pre className="type-mono overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 text-[var(--text)]">
-                    <code>{entry.snippetCode}</code>
-                  </pre>
-                )}
-                <p className="type-small">
-                  <span className="text-[var(--text)]">Project:</span>{" "}
-                  <Link href={`/projects/${entry.projectSlug}`} className="accent-link">
-                    {entry.projectName}
-                  </Link>
-                </p>
-              </div>
-            </details>
-          ))}
-        </div>
+              {key} <span className="text-[var(--text-3)]">{countFor(key)}</span>
+            </button>
+          );
+        })}
       </div>
-    </section>
+
+      {/* Log rows separated by 1px rings */}
+      <div className="border-t border-[var(--ring)]">
+        {visibleEntries.map((entry) => {
+          const isOpen = Boolean(openIds[entry.id]);
+
+          return (
+            <div key={entry.id} className="border-b border-[var(--ring)]">
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`failure-panel-${entry.id}`}
+                onClick={() => toggleRow(entry.id)}
+                className="ring-surface-hover flex w-full items-center justify-between gap-4 px-3 py-4 text-left"
+              >
+                <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <span className="type-mono-label w-12 shrink-0 text-[var(--text-3)]">
+                    {entry.id}
+                  </span>
+                  <span className="type-row-title min-w-0 flex-1 text-[var(--text)]">
+                    {entry.title}
+                  </span>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-4">
+                  <span className="type-mono-label hidden text-[var(--text-2)] sm:inline">
+                    {entry.project}
+                  </span>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className={`h-4 w-4 text-[var(--text-3)] transition-transform duration-150 ${
+                      isOpen ? "rotate-90 text-[var(--accent)]" : ""
+                    }`}
+                  />
+                </div>
+              </button>
+
+              <div
+                id={`failure-panel-${entry.id}`}
+                data-open={isOpen}
+                className="accordion-panel"
+              >
+                <div className="accordion-panel-inner">
+                  <div className="px-3 pb-6 pt-2">
+                    <div className="grid grid-cols-1 gap-6 border-t border-[var(--ring)] pt-5 min-[901px]:grid-cols-2 min-[901px]:gap-0">
+                      {/* Left column: What I saw & What I assumed */}
+                      <div className="space-y-4 min-[901px]:pr-6">
+                        <div>
+                          <div className="type-mono-label text-[var(--text-3)]">
+                            What I saw
+                          </div>
+                          <p className="mt-1.5 text-[15px] leading-[1.6] text-[var(--text-2)]">
+                            {entry.saw}
+                          </p>
+                        </div>
+                        <div>
+                          <div className="type-mono-label text-[var(--text-3)]">
+                            What I assumed
+                          </div>
+                          <p className="mt-1.5 text-[15px] leading-[1.6] text-[var(--text-2)]">
+                            {entry.assumed}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Right column: The real cause & The fix */}
+                      <div className="space-y-4 border-t border-[var(--ring)] pt-4 min-[901px]:border-l min-[901px]:border-t-0 min-[901px]:pl-6 min-[901px]:pt-0">
+                        <div>
+                          <div className="type-mono-label text-[var(--text-3)]">
+                            The real cause
+                          </div>
+                          <p className="mt-1.5 text-[15px] leading-[1.6] text-[var(--text-2)]">
+                            {entry.cause}
+                          </p>
+                        </div>
+                        <div>
+                          <div className="type-mono-label flex items-center gap-2 text-[var(--text-3)]">
+                            <span
+                              aria-hidden="true"
+                              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                            />
+                            The fix
+                          </div>
+                          <p className="mt-1.5 text-[15px] leading-[1.6] text-[var(--text-2)]">
+                            {entry.fix}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {entry.code && (
+                      <div className="mt-5">
+                        <div className="type-mono-label mb-2 text-[var(--text-3)]">
+                          {entry.code.caption}
+                        </div>
+                        <pre className="type-code ring-surface overflow-x-auto rounded-lg p-4 text-[var(--text)]">
+                          <code>{entry.code.body}</code>
+                        </pre>
+                      </div>
+                    )}
+
+                    <div className="mt-4 flex justify-end">
+                      <Link
+                        href={`/projects/${entry.projectSlug}`}
+                        className="text-link text-[14px]"
+                      >
+                        Read the {entry.project} page
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </SectionRail>
   );
 }
