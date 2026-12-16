@@ -15,14 +15,14 @@ export function ProjectsSection() {
       heading={projectsRail.heading}
       description={projectsRail.description}
     >
-      <div className="divide-y divide-[var(--ring)] border-y border-[var(--ring)]">
+      <div className="divide-y divide-[rgba(255,255,255,0.18)] border-y border-[rgba(255,255,255,0.18)]">
         {projects.map((project) => (
           <article key={project.slug} className="py-12">
             <div className="grid grid-cols-1 gap-8 min-[901px]:grid-cols-9 min-[901px]:items-center">
               {/* Left 4 columns: title, sentence, two tagged numbers, stack, links */}
               <div className="min-w-0 space-y-4 min-[901px]:col-span-4">
                 <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="type-row-title text-[24px] text-[var(--text)]">
+                  <h3 className="text-[26px] leading-[1.2] tracking-[-0.02em] text-[var(--text)] sm:text-[32px]">
                     {project.name}
                   </h3>
                   {project.status && (

@@ -79,31 +79,45 @@ export function FailureLogSection() {
                 aria-expanded={isOpen}
                 aria-controls={`failure-panel-${entry.id}`}
                 onClick={() => toggleRow(entry.id)}
-                className="ring-surface-hover flex w-full items-center justify-between gap-4 px-3 py-4 text-left"
+                className="ring-surface-hover flex w-full flex-col gap-2.5 px-3 py-4 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-4"
               >
-                <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="type-mono-label w-12 shrink-0 text-[var(--text-3)]">
+                <div className="flex w-full items-center justify-between gap-2 sm:hidden">
+                  <div className="flex items-center gap-2">
+                    <span className="type-mono-label text-[var(--text-3)]">
+                      {entry.id}
+                    </span>
+                    <StatusTag
+                      color={entry.kind === "bug" ? "red" : "amber"}
+                      label={entry.kind === "bug" ? "BUG" : "DESIGN RULE"}
+                    />
+                    <StatusTag color="green" label="FIXED" />
+                  </div>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className={`h-4 w-4 shrink-0 text-[var(--text-3)] transition-transform duration-150 ${
+                      isOpen ? "rotate-90 text-[var(--accent)]" : ""
+                    }`}
+                  />
+                </div>
+
+                <div className="flex min-w-0 flex-1 items-baseline gap-x-4">
+                  <span className="type-mono-label hidden w-12 shrink-0 text-[var(--text-3)] sm:inline">
                     {entry.id}
                   </span>
-                  <span className="type-row-title min-w-0 flex-1 text-[var(--text)]">
+                  <span className="type-row-title min-w-0 flex-1 text-[18px] text-[var(--text)] sm:text-[20px]">
                     {entry.title}
                   </span>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2.5">
+                <div className="hidden shrink-0 items-center gap-2.5 sm:flex">
                   <span className="type-mono-label hidden text-[var(--text-2)] md:inline">
                     {entry.project}
                   </span>
                   <StatusTag
                     color={entry.kind === "bug" ? "red" : "amber"}
                     label={entry.kind === "bug" ? "BUG" : "DESIGN RULE"}
-                    className="hidden sm:inline-flex"
                   />
-                  <StatusTag
-                    color="green"
-                    label="FIXED"
-                    className="hidden sm:inline-flex"
-                  />
+                  <StatusTag color="green" label="FIXED" />
                   <ChevronRight
                     aria-hidden="true"
                     className={`h-4 w-4 text-[var(--text-3)] transition-transform duration-150 ${

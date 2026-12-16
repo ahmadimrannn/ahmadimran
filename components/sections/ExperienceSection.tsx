@@ -23,7 +23,7 @@ export function ExperienceSection() {
       <article className="space-y-8">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="type-row-title text-[24px] text-[var(--text)]">
+            <h3 className="text-[26px] leading-[1.2] tracking-[-0.02em] text-[var(--text)] sm:text-[32px]">
               {autoPulseExperience.name}
             </h3>
             <span className="type-mono-label text-[var(--text-3)]">
@@ -119,7 +119,9 @@ export function ExperienceSection() {
           <article key={build.slug} className="ring-surface flex flex-col justify-between p-6">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="type-row-title text-[var(--text)]">{build.name}</h3>
+                <h3 className="text-[22px] leading-[1.25] tracking-[-0.02em] text-[var(--text)] sm:text-[26px]">
+                  {build.name}
+                </h3>
                 <span className="type-mono-label text-[var(--text-3)]">{build.tag}</span>
               </div>
 
