@@ -50,7 +50,7 @@ export const aboutData = {
   heading: "About",
   paragraphs: [
     "My first portfolio was tutorial projects. A mentor told me it had no original work, so I deleted it and rebuilt from blank repos. I still work that way: build rough, find where it breaks, fix the weakest part, repeat.",
-    "I'm 18, based in Gujranwala, starting a BS in Computer Science (AI) at the University of the Punjab. I moved from web development (React, Next.js, Node.js) through cloud computing into agentic AI.",
+    "I'm 18, based in Pakistan, currently pursuing a BS in Computer Science at the University of the Punjab. I moved from web development (React, Next.js, Node.js) through cloud computing into agentic AI.",
   ],
 };
 
