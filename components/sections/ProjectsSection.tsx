@@ -33,6 +33,11 @@ export function ProjectsSection() {
                 <p className="text-[15px] leading-[1.6] text-[var(--text-2)]">
                   {project.sentence}
                 </p>
+                {project.statusNote && (
+                  <p className="text-[13px] leading-[1.5] text-[var(--text-3)]">
+                    {project.statusNote}
+                  </p>
+                )}
 
                 <div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-5 pt-2">
                   {project.metrics.map((metricId) => (

@@ -83,6 +83,25 @@ export function ExperienceSection() {
           <p className="type-mono-label text-[var(--text-3)]">
             {autoPulseExperience.stack}
           </p>
+
+          <details className="pt-1">
+            <summary className="cursor-pointer text-[14px] text-[var(--text-2)] hover:text-[var(--text)]">
+              Details
+            </summary>
+            <div className="mt-3 space-y-2 border-l border-[var(--ring)] pl-4 text-[14px] leading-[1.6] text-[var(--text-2)]">
+              {autoPulseExperience.rows
+                .filter((row) => "fullText" in row && row.fullText)
+                .map((row) => (
+                  <p key={row.label}>
+                    <span className="type-mono-label mr-2 text-[var(--text-3)]">
+                      {row.label}
+                    </span>
+                    {"fullText" in row ? row.fullText : row.text}
+                  </p>
+                ))}
+            </div>
+          </details>
+
           <div className="flex flex-wrap gap-6 pt-1 text-[14px]">
             <Link href={`/projects/${autoPulseExperience.slug}`} className="text-link">
               Read the AutoPulse page
@@ -113,12 +132,17 @@ export function ExperienceSection() {
               </div>
 
               <p className="text-[14px] leading-[1.6] text-[var(--text-2)]">
-                {build.rule}
+                {build.keyGuard}
               </p>
 
-              <p className="text-[14px] leading-[1.6] text-[var(--text-2)]">
-                {build.also}
-              </p>
+              <details>
+                <summary className="cursor-pointer text-[13px] text-[var(--text-3)] hover:text-[var(--text)]">
+                  Details
+                </summary>
+                <p className="mt-2 text-[14px] leading-[1.6] text-[var(--text-2)]">
+                  {build.details}
+                </p>
+              </details>
             </div>
 
             <div className="mt-5 space-y-3 border-t border-[var(--ring)] pt-4">

@@ -4,7 +4,7 @@ import type { AgentGraphData } from "@/components/AgentGraph";
 
 export const experienceRail = {
   heading: "Experience",
-  description: "AI Engineer Intern at MB Stack, Gujranwala. October 2026 to January 2027.",
+  description: "AI Engineer Intern at MB Stack. October 2026 to January 2027.",
 };
 
 export const autoPulseExperience = {
@@ -12,7 +12,7 @@ export const autoPulseExperience = {
   name: "AutoPulse",
   tag: "MULTI-USER LINKEDIN PUBLISHING",
   summary:
-    "Rebuilt from a handover document with no access to the old codebase. I built version 1 end to end, from a blank repository.",
+    "Rebuilt from a handover document with no old codebase; v1 built end to end from a blank repo.",
   graph: {
     nodes: [
       { id: "top", label: "topic", fullLabel: "topic_finder", x: 0, y: 0 },
@@ -37,35 +37,42 @@ export const autoPulseExperience = {
       label: "SHIPPED",
       dot: "green" as const,
       lead: "Version 1, end to end.",
-      text: "Authentication (Neon Auth), onboarding, LinkedIn connect, a daily content loop, and email and Slack approval before anything is published.",
+      text: "Neon Auth, onboarding, LinkedIn connect, daily loop, email and Slack approval.",
+      fullText:
+        "Authentication (Neon Auth), onboarding, LinkedIn connect, a daily content loop, and email and Slack approval before anything is published.",
     },
     {
       label: "AGENTS",
       dot: "amber" as const,
       lead: "Four agents in a loop.",
-      text: "A topic finder, a GTM agent, a drafter and an AI-slop detector that loop until the score falls below 15 out of 100, using each user's uploaded playbooks, business details and custom instructions.",
+      text: "4-agent loop (topic, GTM, drafter, slop check) looping until under 15/100.",
+      fullText:
+        "A topic finder, a GTM agent, a drafter and an AI-slop detector that loop until the score falls below 15 out of 100, using each user's uploaded playbooks, business details and custom instructions.",
     },
     {
       label: "SAFEGUARDS",
       dot: "amber" as const,
       lead: "Three guards on publishing.",
-      text: "Atomic database claims so two workers never process the same post. No automatic retry when a LinkedIn publish outcome is unknown. Approval links that open a page, so email scanners cannot approve a post.",
+      text: "Atomic claims, no auto-retry on unknown outcomes, scanner-safe approval links.",
     },
     {
       label: "IMAGES",
       dot: "muted" as const,
-      lead: "Image generation on a very low budget.",
-      text: "Stored in Cloudflare R2, with per-image cost logging, the user's brand colors, logo and website in each image, and a fallback card when generation fails. I still met management's expectations.",
+      lead: "Low-budget image generation.",
+      text: "Cloudflare R2 storage, per-image cost logging, brand templates, and fallback cards.",
+      fullText:
+        "Stored in Cloudflare R2, with per-image cost logging, the user's brand colors, logo and website in each image, and a fallback card when generation fails. I still met management's expectations.",
     },
     {
       label: "PLATFORM",
       dot: "blue" as const,
-      lead: "Quotas, billing and an admin panel.",
-      text: "Redis caching, plan-based quotas and rate limits, token and cost logging, pricing, checkout (Easypaisa and JazzCash QR payments approved by an admin), and an admin panel with a plan editor, support tickets, payment void and CSV export.",
+      lead: "Quotas, billing, admin panel.",
+      text: "Redis quotas, Easypaisa and JazzCash admin-approved billing, and an admin panel.",
+      fullText:
+        "Redis caching, plan-based quotas and rate limits, token and cost logging, pricing, checkout (Easypaisa and JazzCash QR payments approved by an admin), and an admin panel with a plan editor, support tickets, payment void and CSV export.",
     },
   ],
-  teamLine:
-    "Worked in a team repository with branches, carefully written commits, version tags, pull requests, code review and merges.",
+  teamLine: "Team repo with branches, version tags, pull requests, and code reviews.",
   stack: "Next.js, FastAPI, Neon Postgres, Redis, Railway, Vercel",
   confirmed: false,
 };
@@ -76,8 +83,8 @@ export type SecondaryBuild = {
   tag: string;
   summary: string;
   graph: AgentGraphData;
-  rule: string;
-  also: string;
+  keyGuard: string;
+  details: string;
   stack: string;
   liveUrl: string | null;
   githubUrl: string | null;
@@ -90,7 +97,7 @@ export const secondaryBuilds: SecondaryBuild[] = [
     name: "Prospex",
     tag: "LEAD GENERATION",
     summary:
-      "Give it an industry and a city. A 5-node LangGraph agent finds businesses with Exa, checks each one against evidence with Gemini, and writes verified leads into HubSpot.",
+      "5-node LangGraph agent that finds businesses with Exa, verifies them with Gemini, and writes to HubSpot.",
     graph: {
       nodes: [
         { id: "find", label: "find (Exa)", x: 0, y: 0 },
@@ -102,10 +109,10 @@ export const secondaryBuilds: SecondaryBuild[] = [
         { from: "verify", to: "write" },
       ],
     },
-    rule:
-      "A search result is only a candidate. A lead is verified only when a source backs it up. Fields with no source stay empty, and WhatsApp is recorded only with public proof such as a wa.me link, never guessed from a phone number.",
-    also:
-      "Checks existing leads before every run to avoid duplicates, keeps verified leads in the database if HubSpot is down, and uses a separate thread ID per run.",
+    keyGuard:
+      "Key guard: a lead is only verified when a source backs it, and fields with no source stay empty.",
+    details:
+      "WhatsApp is recorded only with public proof such as a wa.me link, never guessed from a phone number. Checks existing leads before every run to avoid duplicates, keeps verified leads in the database if HubSpot is down, and uses a separate thread ID per run.",
     stack: "Python, LangGraph, FastAPI, Exa, Gemini, Neon Postgres, HubSpot",
     liveUrl: null,
     githubUrl: null,
@@ -116,7 +123,7 @@ export const secondaryBuilds: SecondaryBuild[] = [
     name: "WhatsApp Bot",
     tag: "APPOINTMENT BOOKING",
     summary:
-      "Answers service questions, collects client details and books appointments on WhatsApp, 24 hours a day. Replies in English, Roman Urdu or Urdu script, matching the user.",
+      "24/7 WhatsApp booking agent in English, Roman Urdu, or Urdu script with Resend admin emails and 30-minute reminders.",
     graph: {
       nodes: [
         { id: "und", label: "understand", x: 0, y: 0 },
@@ -130,10 +137,9 @@ export const secondaryBuilds: SecondaryBuild[] = [
         { from: "slot", to: "conf" },
       ],
     },
-    rule:
-      "Atomic PostgreSQL transactions on 30-minute slots stop double bookings, and the bot suggests free slots when one is taken. The step flow shows progress like Step 1 of 8, and users can type start over or menu at any point.",
-    also:
-      "Emails the admin through Resend after each confirmed booking, and sends the client a WhatsApp reminder 30 minutes before the session.",
+    keyGuard: "Key guard: atomic PostgreSQL slot claims stop double booking.",
+    details:
+      "Books 30-minute slots and suggests free slots when one is taken. The step flow shows progress like Step 1 of 8, and users can type start over or menu at any point.",
     stack: "n8n, Gemini, PostgreSQL, Resend",
     liveUrl: null,
     githubUrl: null,

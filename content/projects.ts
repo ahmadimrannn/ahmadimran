@@ -18,6 +18,7 @@ export type ProjectRecord = {
   slug: string;
   name: string;
   status?: string;
+  statusNote?: string;
   sentence: string;
   metrics: string[];
   stack: string;
@@ -42,7 +43,7 @@ export const projects: ProjectRecord[] = [
     slug: "sentry-loop",
     name: "SentryLoop",
     sentence:
-      "An autonomous agent that investigates real logs from Lumen and CogniLead, forms a root-cause hypothesis, and drafts a fix that a human must approve. It never applies anything itself.",
+      "Investigates real Lumen and CogniLead logs and drafts fixes for human approval. Never applies anything itself.",
     metrics: ["sentryloop-eval", "sentryloop-bugs"],
     stack: "Python, LangGraph, FastAPI, Postgres and pgvector on Neon, Next.js, Gemini, Langfuse, Vercel",
     liveUrl: "https://sentryloop.vercel.app",
@@ -99,8 +100,9 @@ export const projects: ProjectRecord[] = [
     slug: "triax",
     name: "Triax",
     status: "IN PROGRESS",
+    statusNote: "29 phases built; fixing major flaws before a real company test.",
     sentence:
-      "A multi-tenant support agent. It triages tickets, retrieves from each tenant's own knowledge base, drafts replies, and holds anything low-confidence for human review. All 29 planned phases are built. Major flaws are being fixed before a test on a real company.",
+      "Multi-tenant support agent drafting replies from tenant docs and holding low-confidence tickets for human review.",
     metrics: ["triax-triage", "triax-gate-run"],
     stack: "Python, LangGraph, FastAPI, Postgres and pgvector on Neon, Next.js, Gemini, Langfuse, Cloudflare R2",
     liveUrl: null,
@@ -155,9 +157,9 @@ export const projects: ProjectRecord[] = [
     slug: "cognilead",
     name: "CogniLead",
     sentence:
-      "Qualifies inbound leads and enriches the company. Ambiguous leads go to a human, and accepted leads are written to HubSpot without duplicating records, even after a crash.",
+      "Qualifies inbound leads, routes ambiguous ones to human review, and writes to HubSpot without duplicates.",
     metrics: ["cognilead-dupes", "cognilead-build"],
-    stack: "Python, LangGraph, FastAPI, PostgresSaver on Neon, Gemini, Tavily, HubSpot, Railway, Vercel",
+    stack: "Python, LangGraph, FastAPI, Postgres (PostgresSaver) on Neon, Gemini, Tavily, HubSpot, Railway, Vercel",
     liveUrl: "https://cogni-lead.vercel.app",
     githubUrl: "https://github.com/ahmadimrannn",
     graph: {
@@ -199,7 +201,7 @@ export const projects: ProjectRecord[] = [
     slug: "lumen",
     name: "Lumen",
     sentence:
-      "A multi-agent research system with human evidence review. It classifies the query, researches, critiques sources, extracts evidence, detects conflicts and writes the report.",
+      "Multi-agent research system with human evidence review and persistent checkpointing.",
     metrics: ["lumen-tests", "lumen-recovery"],
     stack: "Python, LangGraph, FastAPI, PostgreSQL, Gemini, React, Railway, LangSmith, Vercel",
     liveUrl: "https://lumenai-multi-agent-research-assistant-production.up.railway.app/",

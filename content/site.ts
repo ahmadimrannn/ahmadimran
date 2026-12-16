@@ -33,15 +33,15 @@ export const heroData = {
   facts: [
     {
       label: "NOW",
-      text: "Building Triax, a support agent that holds low-confidence answers for human review.",
+      text: "Building Triax, holding low-confidence support replies for human review.",
     },
     {
       label: "AT MB STACK",
-      text: "AI Engineer Intern, October 2026 to January 2027. Built AutoPulse, Prospex and a WhatsApp booking bot.",
+      text: "AI Engineer Intern (October 2026 to January 2027): AutoPulse, Prospex, WhatsApp booking bot.",
     },
     {
       label: "LOOKING FOR",
-      text: "An AI engineering role or contract work on agents that need guardrails and human review.",
+      text: "AI engineering roles or contract work on agents with human review.",
     },
   ],
 };
@@ -49,16 +49,15 @@ export const heroData = {
 export const aboutData = {
   heading: "About",
   paragraphs: [
-    "My first portfolio was tutorial projects. A mentor told me straight that it had no original work, so I deleted it and started again from blank repositories.",
-    "I still work that way: build a rough version, find where it breaks, fix the weakest part, repeat.",
-    "I'm 18, based in Gujranwala, and starting a BS in Computer Science with an AI specialization at the University of the Punjab. I began in web development (React, Next.js, Node.js), moved through cloud computing, then into agentic AI after a mentor pointed me there.",
+    "My first portfolio was tutorial projects. A mentor told me it had no original work, so I deleted it and rebuilt from blank repos. I still work that way: build rough, find where it breaks, fix the weakest part, repeat.",
+    "I'm 18, based in Gujranwala, starting a BS in Computer Science (AI) at the University of the Punjab. I moved from web development (React, Next.js, Node.js) through cloud computing into agentic AI.",
   ],
 };
 
 export const contactData = {
   heading: "Contact",
   intro:
-    "I'm looking for an AI engineering role or contract work building agents that need guardrails and human review. Email is the fastest way to reach me.",
+    "Open to AI engineering roles or contract work on agents with guardrails and human review.",
   email: "ahmadimran67208@gmail.com",
 };
 
