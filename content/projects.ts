@@ -47,7 +47,7 @@ export const projects: ProjectRecord[] = [
     metrics: ["sentryloop-eval", "sentryloop-bugs"],
     stack: "Python, LangGraph, FastAPI, Postgres and pgvector on Neon, Next.js, Gemini, Langfuse, Vercel",
     liveUrl: "https://sentryloop.vercel.app",
-    githubUrl: "https://github.com/ahmadimrannn",
+    githubUrl: "https://github.com/ahmadimrannn/sentry-loop",
     graph: {
       nodes: [
         { id: "sev", label: "severity", fullLabel: "classify_severity", x: 0, y: 0 },
@@ -106,7 +106,7 @@ export const projects: ProjectRecord[] = [
     metrics: ["triax-triage", "triax-gate-run"],
     stack: "Python, LangGraph, FastAPI, Postgres and pgvector on Neon, Next.js, Gemini, Langfuse, Cloudflare R2",
     liveUrl: null,
-    githubUrl: "https://github.com/ahmadimrannn",
+    githubUrl: "https://github.com/ahmadimrannn/triax-agent",
     graph: {
       nodes: [
         { id: "tri", label: "triage", x: 0, y: 0 },
@@ -161,7 +161,7 @@ export const projects: ProjectRecord[] = [
     metrics: ["cognilead-dupes", "cognilead-build"],
     stack: "Python, LangGraph, FastAPI, Postgres (PostgresSaver) on Neon, Gemini, Tavily, HubSpot, Railway, Vercel",
     liveUrl: "https://cogni-lead.vercel.app",
-    githubUrl: "https://github.com/ahmadimrannn",
+    githubUrl: "https://github.com/ahmadimrannn/CogniLead",
     graph: {
       nodes: [
         { id: "ext", label: "extract", x: 0, y: 0 },
@@ -205,7 +205,7 @@ export const projects: ProjectRecord[] = [
     metrics: ["lumen-tests", "lumen-recovery"],
     stack: "Python, LangGraph, FastAPI, PostgreSQL, Gemini, React, Railway, LangSmith, Vercel",
     liveUrl: "https://lumenai-multi-agent-research-assistant-production.up.railway.app/",
-    githubUrl: "https://github.com/ahmadimrannn",
+    githubUrl: "https://github.com/ahmadimrannn/LumenAI-Multi-Agent-Research-Assistant",
     graph: {
       nodes: [
         { id: "cls", label: "classifier", fullLabel: "query_classifier", x: 0, y: 0, gate: "human", gateNote: "confirm pause node" },
@@ -245,7 +245,7 @@ export const projects: ProjectRecord[] = [
 
 export const earlierBuilds = [
   { name: "AskMyDocs", href: "https://huggingface.co/spaces/ahmadimran/ask-my-docs" },
-  { name: "Captur", href: "https://captur-sand.vercel.app" },
+  { name: "Captur", href: "https://github.com/ahmadimrannn/captur" },
 ];
 
 export const autoPulseProject: ProjectRecord = {
