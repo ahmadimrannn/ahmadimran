@@ -3,7 +3,7 @@
 export const siteMeta = {
   title: "Ahmad Imran | Agentic AI Engineer",
   description:
-    "Ahmad Imran, agentic AI engineer. Failure logs and projects from SentryLoop, Triax and CogniLead: agents that know when to ask a human.",
+    "Ahmad Imran, agentic AI engineer. Failure logs and projects from SentryLoop, Triax, and CogniLead: agents that know when to ask a human.",
   url: "https://ahmadimran.vercel.app",
 };
 
@@ -17,8 +17,8 @@ export const navData = {
   ],
   resumeLabel: "Resume",
   resumeHref: "/Ahmad_Imran_Resume.pdf",
-  ctaLabel: "Email me",
-  email: "ahmadimran67208@gmail.com",
+  ctaLabel: "Book a call",
+  callLink: "https://cal.com/ahmad-imran/ai-automation-call",
 };
 
 export const heroData = {

@@ -103,7 +103,7 @@ export function Navbar() {
           >
             {navData.resumeLabel}
           </ButtonLink>
-          <ButtonLink variant="primary" size="sm" href={`mailto:${navData.email}`}>
+          <ButtonLink variant="primary" target="_blank" size="sm" href={navData.callLink}>
             {navData.ctaLabel}
           </ButtonLink>
         </div>
@@ -148,7 +148,8 @@ export function Navbar() {
               <ButtonLink
                 variant="primary"
                 size="sm"
-                href={`mailto:${navData.email}`}
+                target="_blank"
+                href={navData.callLink}
                 onClick={() => setMenuOpen(false)}
                 className="w-full"
               >
