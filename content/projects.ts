@@ -41,7 +41,7 @@ export type ProjectRecord = {
 export const projects: ProjectRecord[] = [
   {
     slug: "sentry-loop",
-    name: "SentryLoop",
+    name: "SentryLoop - Autonomous Incident Investigation Agent",
     sentence:
       "Investigates real Lumen and CogniLead logs and drafts fixes for human approval. Never applies anything itself.",
     metrics: ["sentryloop-eval", "sentryloop-bugs"],
@@ -98,7 +98,7 @@ export const projects: ProjectRecord[] = [
   },
   {
     slug: "triax",
-    name: "Triax",
+    name: "Triax Agent - Multi Tenant AI Customer Support Agent",
     status: "IN PROGRESS",
     statusNote: "29 phases built; fixing major flaws before a real company test.",
     sentence:
@@ -155,7 +155,7 @@ export const projects: ProjectRecord[] = [
   },
   {
     slug: "cognilead",
-    name: "CogniLead",
+    name: "CogniLead - Inbound Lead Qualification & CRM Enrichment Agent",
     sentence:
       "Qualifies inbound leads, routes ambiguous ones to human review, and writes to HubSpot without duplicates.",
     metrics: ["cognilead-dupes", "cognilead-build"],
@@ -199,7 +199,7 @@ export const projects: ProjectRecord[] = [
   },
   {
     slug: "lumen",
-    name: "Lumen",
+    name: "Lumen - Multi Agent Research Assistant",
     sentence:
       "Multi-agent research system with human evidence review and persistent checkpointing.",
     metrics: ["lumen-tests", "lumen-recovery"],
@@ -244,13 +244,13 @@ export const projects: ProjectRecord[] = [
 ];
 
 export const earlierBuilds = [
-  { name: "AskMyDocs", href: "https://huggingface.co/spaces/ahmadimran/ask-my-docs" },
-  { name: "Captur", href: "https://github.com/ahmadimrannn/captur" },
+  { name: "AskMyDocs - RAG System", href: "https://huggingface.co/spaces/ahmadimran/ask-my-docs" },
+  { name: "Captur - AI Meeting Transcriptor", href: "https://github.com/ahmadimrannn/captur" },
 ];
 
 export const autoPulseProject: ProjectRecord = {
   slug: "autopulse",
-  name: "AutoPulse",
+  name: "AutoPulse - AI System for Linkedin Growth",
   sentence:
     "Rebuilt from a handover document with no access to the old codebase. Writes LinkedIn posts through a four-agent loop and publishes after human approval.",
   metrics: ["autopulse-agents", "autopulse-slop"],

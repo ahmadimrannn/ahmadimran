@@ -9,7 +9,7 @@ export const experienceRail = {
 
 export const autoPulseExperience = {
   slug: "autopulse",
-  name: "AutoPulse",
+  name: "AutoPulse - AI System for Linkedin Growth",
   tag: "MULTI-USER LINKEDIN PUBLISHING",
   summary:
     "Rebuilt from a handover document with no old codebase; v1 built end to end from a blank repo.",
@@ -94,7 +94,7 @@ export type SecondaryBuild = {
 export const secondaryBuilds: SecondaryBuild[] = [
   {
     slug: "prospex",
-    name: "Prospex",
+    name: "Prospex - Lead Generation & CRM Enrichment Agent",
     tag: "LEAD GENERATION",
     summary:
       "5-node LangGraph agent that finds businesses with Exa, verifies them with Gemini, and writes to HubSpot.",
@@ -120,7 +120,7 @@ export const secondaryBuilds: SecondaryBuild[] = [
   },
   {
     slug: "whatsapp-bot",
-    name: "WhatsApp Bot",
+    name: "AI Appointment Booking WhatsApp Automation",
     tag: "APPOINTMENT BOOKING",
     summary:
       "24/7 WhatsApp booking agent in English, Roman Urdu, or Urdu script with Resend admin emails and 30-minute reminders.",
