@@ -204,7 +204,7 @@ export const projects: ProjectRecord[] = [
       "Multi-agent research system with human evidence review and persistent checkpointing.",
     metrics: ["lumen-tests", "lumen-recovery"],
     stack: "Python, LangGraph, FastAPI, PostgreSQL, Gemini, React, Railway, LangSmith, Vercel",
-    liveUrl: "https://lumenai-multi-agent-research-assistant-production.up.railway.app/",
+    liveUrl: "https://lumen-ai-multi-agent-research-assis.vercel.app/",
     githubUrl: "https://github.com/ahmadimrannn/LumenAI-Multi-Agent-Research-Assistant",
     graph: {
       nodes: [
